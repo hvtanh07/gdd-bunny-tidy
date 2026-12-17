@@ -1184,6 +1184,30 @@ function view(l){
         t(`Ad or purchase fails: back to the popup. Input locked while the booster plays.`,`Quảng cáo hoặc giao dịch lỗi: quay lại popup. Khóa thao tác khi công cụ đang chạy.`)
       ])));
 
+  /* player name & avatar, as in the Jelly Smash GDD */
+  B['additional-mechanics']+=
+    sys(nm('Player name & avatar','Tên & avatar người chơi'),
+      lead(t(`Every player has a name and an avatar. Both show on the Leaderboard.`,
+             `Mỗi người chơi có tên và avatar. Cả hai hiện trên Bảng xếp hạng.`))+
+      tiles([
+        [t('Red','Đỏ'),t('Default avatar','Avatar mặc định')],
+        ['6',t('Characters in the default name','Ký tự trong tên mặc định')],
+        ['20',t('Max name length','Độ dài tên tối đa'),'hot']
+      ])+
+      panel(t('Defaults for a new player','Mặc định cho người chơi mới'),ul([
+        t(`Avatar: the red avatar.`,`Avatar: avatar màu đỏ.`),
+        t(`Name: 6 random characters, letters and numbers, all upper case. Example: K7Q2ZB.`,`Tên: 6 ký tự ngẫu nhiên gồm chữ và số, viết hoa toàn bộ. Ví dụ: K7Q2ZB.`)
+      ]))+
+      panel(t('Changing them','Thay đổi'),ul([
+        t(`The player can change their avatar and name at any time, for free.`,`Người chơi có thể đổi avatar và tên bất cứ lúc nào, miễn phí.`),
+        t(`Name: up to 20 characters.`,`Tên: tối đa 20 ký tự.`),
+        t(`Avatar list: TBD.`,`Danh sách avatar: TBD.`)
+      ]))+
+      panel(t('Where they are used','Nơi sử dụng'),ul([
+        t(`Leaderboard rows show the player's avatar and name:`,`Các dòng của Bảng xếp hạng hiện avatar và tên của người chơi:`)+' <a href="#leaderboard">7.6</a>'
+      ])));
+
+
   /* PER GAME: one caption per entry in DEMOS, same keys. These are the Caps Sorting captions for the example demos. */
   const DCAP={
     hidden:t('The box reaches the top of its queue and reveals its color.','Hộp lên tới đầu hàng chờ và hiện màu.'),
@@ -1649,7 +1673,7 @@ function view(l){
         t(`Each row: rank, avatar, name, score, online/offline status, and the reward of that rank.`,`Mỗi dòng: hạng, avatar, tên, điểm, trạng thái online/offline, và phần thưởng của hạng đó.`),
         t(`<b>Online/offline:</b> the player's own row always shows online.`,`<b>Online/offline:</b> dòng của người chơi luôn hiện online.`),
         t(`Each bot gets a random status (30% online) when the board or the Level Complete popup opens. It stays the same while the board is open.`,`Mỗi bot nhận trạng thái ngẫu nhiên (30% online) khi mở bảng hoặc popup Level Complete. Trạng thái giữ nguyên khi bảng đang mở.`),
-        t(`Avatar and name rules: TBD.`,`Luật avatar và tên: TBD.`),
+        t(`Avatar and name follow the player name & avatar rules.`,`Avatar và tên theo luật tên & avatar người chơi.`)+' '+see('additional-mechanics','1.3'),
         t(`The player's own row is highlighted and stays in view.`,`Dòng của người chơi được làm nổi bật và luôn hiện trên màn hình.`),
         t(`Ties: the player who reached the score first ranks higher.`,`Bằng điểm: ai đạt số điểm đó trước thì xếp trên.`)
       ]))+
