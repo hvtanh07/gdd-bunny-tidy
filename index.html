@@ -761,31 +761,92 @@ const DEMOS={
       ['.nq','transform',[[3.3,T(0,0)],[4.0,T(0,-96)]]]
     ]}
 };
+/* hero: one short loop of play. Tracks are run by startHero() */
+const HERO_D=9;
+/* clothes drawn around (0,0), about 30px: k = sock, shirt, pants, cap */
+function cloth(k,c,x,y,r,s,cls){
+  const P={sock:'M-6,-13H5V0L12,4Q16,8 12,12L-1,8Q-7,6 -6,0Z',
+    shirt:'M-6,-12L-14,-7L-10,0L-7,-2V12H7V-2L10,0L14,-7L6,-12Q0,-7 -6,-12Z',
+    pants:'M-9,-12H9L11,13H3L0,-1L-3,13H-11Z',
+    cap:'M-11,3Q-11,-11 0,-11Q11,-11 11,3H17Q17,7 13,7H-11Z'};
+  const deco={sock:'<rect x="-6" y="-13" width="11" height="4" style="fill:#fff;opacity:.55"/>',
+    shirt:'<path d="M-4,-11Q0,-8 4,-11" style="fill:none;stroke:#fff;stroke-width:1.4;opacity:.6"/>',
+    pants:'<rect x="-9" y="-12" width="18" height="3" style="fill:#fff;opacity:.45"/>',
+    cap:'<circle cx="0" cy="-11" r="1.8" style="fill:#fff;opacity:.7"/>'};
+  return `<g${cls?` class="${cls}"`:''} style="transform:translate(${x}px,${y}px) rotate(${r}deg) scale(${s})"><path class="f${c}" d="${P[k]}" style="stroke:rgba(0,0,0,.4);stroke-width:1.4;stroke-linejoin:round"/>${deco[k]}</g>`;
+}
+const HT={sock:1,shirt:2,pants:3,cap:4};
 function fieldSVG(label){
   /* Bunny Tidy play screen: A boxes, B tray, C room, D item pile, E a free matching item */
-  const bins=[[20,3,'4/4'],[124,6,'1/5'],[228,2,'0/4']].map(([x,c,n],i)=>
-    `<rect class="slot" x="${x}" y="14" width="92" height="62" rx="12"/>`+
-    `<circle class="f${c}" cx="${x+46}" cy="38" r="13"/>`+
-    `<text x="${x+46}" y="64" dy=".34em" style="font:700 13px var(--display);text-anchor:middle;fill:var(--ink)">${n}</text>`).join('');
+  const num=(x,n,cls)=>`<text${cls?` class="${cls}"`:''} x="${x}" y="64" dy=".34em" style="font:700 13px var(--display);text-anchor:middle;fill:var(--ink)">${n}</text>`;
+  const box=(x,k,cnt)=>`<rect class="slot" x="${x}" y="14" width="92" height="62" rx="12" style="fill:var(--surface)"/>`+cloth(k,HT[k],x+46,36,0,1.05)+cnt;
+  const bins=`<g class="h-b1">${box(20,'sock',num(66,'3/4','h-c0')+num(66,'4/4','h-c1'))}</g>`+
+    `<g class="h-b1n" style="opacity:0">${box(20,'cap',num(66,'0/2','h-d0')+num(66,'1/2','h-d1'))}</g>`+
+    box(124,'shirt',num(170,'1/3','h-e0')+num(170,'2/3','h-e1'))+box(228,'pants',num(274,'0/3'));
   let tray=`<rect x="14" y="88" style="fill:#c99a68" width="312" height="50" rx="12"/>`;
-  for(let i=0;i<7;i++)tray+=`<rect class="slot" x="${22+i*43}" y="95" width="37" height="37" rx="8"/>`;
-  tray+=`<circle class="f5" cx="40.5" cy="113.5" r="13"/><circle class="f8" cx="83.5" cy="113.5" r="13"/>`;
+  for(let i=0;i<7;i++)tray+=`<rect class="slot" x="${22+i*43}" y="95" width="37" height="37" rx="8" style="fill:#e9cfae"/>`;
+  tray+=cloth('cap',4,40.5,113.5,0,.95,'h-tc');
   const room=`<rect x="14" y="150" width="312" height="304" rx="16" style="fill:#f3e3c8"/>`+
-    `<rect x="40" y="190" width="150" height="90" rx="14" style="fill:#dfc296"/>`+
-    `<rect x="200" y="300" width="110" height="70" rx="14" style="fill:#dfc296"/>`+
-    `<ellipse cx="110" cy="390" rx="80" ry="44" style="fill:#e8b9a8"/>`;
-  const items=[[70,210,1,13],[95,228,4,15],[120,214,7,12],[150,240,1,14],[85,255,8,13],[130,262,3,15],[165,212,5,11],
-    [215,318,7,13],[245,332,1,15],[280,320,4,12],[262,352,8,14],[228,355,5,13],
-    [70,380,3,15],[100,368,7,12],[130,392,4,14],[160,378,1,13],[95,410,8,13],[140,420,5,12],[255,200,4,13],[290,240,7,14]];
-  const pile=items.map(([x,y,c,r])=>`<circle class="f${c}" cx="${x}" cy="${y}" r="${r}" style="stroke:var(--surface);stroke-width:2"/>`).join('');
-  const free=`<circle class="f6" cx="182" cy="262" r="15" style="stroke:var(--ink);stroke-width:3"/>`;
-  return `<svg viewBox="0 0 340 466" role="img" aria-label="${esc(label)}">
+    `<rect x="36" y="186" width="160" height="100" rx="14" style="fill:#dfc296"/>`+
+    `<rect x="198" y="296" width="116" height="78" rx="14" style="fill:#dfc296"/>`+
+    `<ellipse cx="112" cy="392" rx="86" ry="48" style="fill:#e8b9a8"/>`;
+  /* pile: [type, x, y, rotation] — later items lie on top */
+  const items=[['shirt',70,212,-15],['pants',104,226,20],['sock',136,206,35],['cap',160,236,-10],['shirt',90,258,12],['pants',132,262,-25],['sock',62,246,60],
+    ['pants',222,320,10],['shirt',262,330,-20],['cap',292,318,15],['sock',236,352,-40],['shirt',284,356,25],
+    ['pants',64,382,-12],['shirt',98,370,18],['cap',134,394,-8],['sock',166,380,25],['pants',112,416,30],['shirt',152,424,-22],['cap',58,414,10],
+    ['pants',262,206,15],['shirt',292,242,-10],['cap',236,256,5]];
+  const pile=items.map(([k,x,y,r])=>cloth(k,HT[k],x,y,r,1.05)).join('')+
+    cloth('shirt',2,262,330,-20,1.05,'h-t2')+cloth('sock',1,100,380,-30,1.05,'h-t3');
+  const free=`<g class="h-t1g">${cloth('sock',1,180,262,15,1.15,'h-t1')}</g>`;
+  const finger=`<g class="h-finger" style="opacity:0;transform:translate(180px,262px)"><circle r="12" style="fill:rgba(255,255,255,.4);stroke:var(--ink);stroke-width:2"/></g>`;
+  return `<svg viewBox="0 0 340 466" role="img" aria-label="${esc(label)}"><g class="h-scene">
     <g class="part part-C">${room}${pin(28,168,'C')}</g>
     <g class="part part-A">${bins}${pin(14,14,'A')}</g>
     <g class="part part-B">${tray}${pin(14,92,'B')}</g>
     <g class="part part-D">${pile}${pin(60,440,'D')}</g>
     <g class="part part-E">${free}${pin(206,244,'E')}</g>
-  </svg>`;
+    ${finger}
+  </g></svg>`;
+}
+/* loop: tap a free sock → it fills the sock box (4/4) → the box leaves, a cap box opens → the cap in the tray jumps in →
+   tap a shirt → shirt box 2/3 → tap a sock with no open box → it goes to the tray */
+function heroTracks(){
+  const T=(x,y,r,s)=>`translate(${x}px,${y}px) rotate(${r}deg) scale(${s})`,F=(x,y)=>`translate(${x}px,${y}px)`;
+  const show=(a,b)=>[[0,0],[a,0],[a+.05,1],[b,1],[b+.05,0]];
+  return [
+    ['.h-scene','opacity',[[0,0],[.35,1],[HERO_D-.5,1],[HERO_D,0]]],
+    ['.h-finger','opacity',[[0,0],[.5,0],[.7,1],[1.1,1],[1.3,0],[3.6,0],[3.8,1],[4.2,1],[4.4,0],[5.5,0],[5.7,1],[6.1,1],[6.3,0]]],
+    ['.h-finger','transform',[[.5,F(180,262)],[3.6,F(180,262)],[3.8,F(262,330)],[5.5,F(262,330)],[5.7,F(100,380)]]],
+    ['.h-finger circle','transform',[[0,'scale(1)'],[1,'scale(1)'],[1.05,'scale(.75)'],[1.1,'scale(1)'],[4.1,'scale(1)'],[4.15,'scale(.75)'],[4.2,'scale(1)'],[6,'scale(1)'],[6.05,'scale(.75)'],[6.1,'scale(1)']]],
+    /* 1. sock to the sock box */
+    ['.h-t1','transform',[[1.1,T(180,262,15,1.15)],[1.7,T(66,36,0,.6)]]],
+    ['.h-t1','opacity',[[1.6,1],[1.75,0]]],
+    ['.h-c0','opacity',[[1.7,1],[1.75,0]]],['.h-c1','opacity',[[0,0],[1.7,0],[1.75,1]]],
+    /* 2. full box leaves, cap box opens */
+    ['.h-b1','opacity',[[2.1,1],[2.5,0]]],
+    ['.h-b1','transform',[[2.1,F(0,0)],[2.5,F(0,-20)]]],
+    ['.h-b1n','opacity',[[0,0],[2.5,0],[2.8,1]]],
+    ['.h-b1n','transform',[[2.5,F(0,20)],[2.8,F(0,0)]]],
+    /* 3. tray cap jumps into the new box */
+    ['.h-tc','transform',[[3.0,T(40.5,113.5,0,.95)],[3.2,T(50,80,0,1)],[3.45,T(66,36,0,.6)]]],
+    ['.h-tc','opacity',[[3.4,1],[3.5,0]]],
+    ['.h-d0','opacity',[[3.45,1],[3.5,0]]],['.h-d1','opacity',[[0,0],[3.45,0],[3.5,1]]],
+    /* 4. shirt to the shirt box */
+    ['.h-t2','transform',[[4.2,T(262,330,-20,1.05)],[4.8,T(170,36,0,.6)]]],
+    ['.h-t2','opacity',[[4.7,1],[4.85,0]]],
+    ['.h-e0','opacity',[[4.8,1],[4.85,0]]],['.h-e1','opacity',[[0,0],[4.8,0],[4.85,1]]],
+    /* 5. a sock with no open box goes to the tray */
+    ['.h-t3','transform',[[6.1,T(100,380,-30,1.05)],[6.7,T(40.5,113.5,0,.95)]]]
+  ];
+}
+let heroAnims=[];
+function startHero(){
+  heroAnims.forEach(a=>{try{a.cancel();}catch(e){}});heroAnims=[];
+  const f=$('#field');if(!f||!Element.prototype.animate)return;
+  heroTracks().forEach(([sel,prop,frames])=>f.querySelectorAll(sel).forEach(el=>{
+    try{heroAnims.push(el.animate(kfs(frames,prop,HERO_D),{duration:HERO_D*1000,iterations:Infinity}));}catch(e){}
+  }));
+  heroAnims.forEach(a=>{if(paused)a.pause();});
 }
 
 const f1=n=>+(+n).toFixed(1);
@@ -1972,7 +2033,7 @@ function view(l){
     ['A',t('Boxes','Giỏ'),t('3 boxes, each with a type and a have/need counter. The rest wait in the box queue.','3 giỏ, mỗi giỏ có một loại đồ và bộ đếm have/need. Các giỏ còn lại chờ trong hàng đợi.')],
     ['B',t('Tray','Khay chờ'),t('7 slots for items that match no open box. Full tray = lose.','7 ô cho món không khớp giỏ nào đang mở. Khay đầy là thua.')],
     ['C',t('Room','Căn phòng'),t('The play area with furniture zones where items pile up.','Vùng chơi với các vùng đồ đạc nơi đồ chồng thành đống.')],
-    ['D',t('Item pile','Đống đồ'),t('Items on top of each other. Tap any visible part of an item.','Đồ nằm chồng lên nhau. Chạm vào bất kỳ phần nào còn lộ của món.')],
+    ['D',t('Item pile','Đống đồ'),t('Socks, shirts, pants and caps on top of each other. Tap any visible part of an item.','Tất, áo, quần và mũ nằm chồng lên nhau. Chạm vào bất kỳ phần nào còn lộ của món.')],
     ['E',t('Free matching item','Món lộ ra khớp giỏ'),t('A free item whose box is open: tapping it fills the box.','Món lộ ra có giỏ đang mở: chạm vào thì món vào giỏ.')]
   ];
   const hero=`<div class="hero" id="top" data-sec="top" data-spy="top">
@@ -2239,6 +2300,7 @@ function render(){
   runSearch(false);
   spy();
   startDemos();
+  startHero();
   lbsUI();
   ceTabsUI();
 }
@@ -2279,7 +2341,7 @@ document.addEventListener('click',e=>{
   const db=tg.closest('.demo-btn');
   if(db){const st=db.closest('.demo')._demo;const on=db.getAttribute('aria-pressed')!=='true';db.setAttribute('aria-pressed',on?'true':'false');db.setAttribute('aria-label',on?UI[lang].playDemo:UI[lang].pauseDemo);if(st){st.user=on;applyDemo(st);}return;}
   const pb=tg.closest('#pauseBtn');
-  if(pb){paused=!paused;$('#field').classList.toggle('paused',paused);pb.textContent=paused?UI[lang].play:UI[lang].pause;return;}
+  if(pb){paused=!paused;$('#field').classList.toggle('paused',paused);heroAnims.forEach(a=>{try{if(paused)a.pause();else a.play();}catch(e){}});pb.textContent=paused?UI[lang].play:UI[lang].pause;return;}
   const lg=tg.closest('.legend button');
   if(lg){
     const was=lg.getAttribute('aria-pressed')==='true';
