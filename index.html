@@ -1362,7 +1362,7 @@ function view(l){
       tiles([
         ['900',t('Coins for the 1st revive','Xu cho lần hồi sinh đầu')],
         ['1',t('Revive by ad per attempt','Lần hồi sinh bằng quảng cáo mỗi lượt')],
-        [t(`1 free`,`1 miễn phí`),t(`Booster used on revive: TBD`,`Công cụ dùng khi hồi sinh: TBD`),'hot']
+        [t(`1 free`,`1 miễn phí`),t(`Boosters used on revive: ${P.bo2} + ${P.bo3}`,`Công cụ dùng khi hồi sinh: ${P.bo2} + ${P.bo3}`),'hot']
       ])+
       panel(t('Options','Lựa chọn'),
         table(t('Revive options','Lựa chọn hồi sinh'),[t('Option','Lựa chọn'),t('Cost','Giá'),t('Limit and notes','Giới hạn và ghi chú')],[
@@ -1372,7 +1372,7 @@ function view(l){
         ],'compact'))+
       panel(t('On revive','Khi hồi sinh'),ul([
         t(`Continue from where it stopped. No restart, no life lost.`,`Chơi tiếp từ chỗ dừng. Không chơi lại, không mất tim.`),
-        t(`The free booster used on revive: TBD, added with the boosters.`,`Công cụ miễn phí dùng khi hồi sinh: TBD, bổ sung cùng phần công cụ.`),
+        t(`Free on revive: 1 ${P.bo2} and 1 ${P.bo3} are used at once. They are not taken from the inventory, and work even if not owned or unlocked.`,`Miễn phí khi hồi sinh: dùng ngay 1 ${P.bo2} và 1 ${P.bo3}. Không trừ vào kho, và vẫn dùng được dù chưa có hay chưa mở.`),
         t(`Revive count and price reset on a new attempt.`,`Số lần và giá hồi sinh tính lại khi bắt đầu lượt mới.`),
         t(`Ad or purchase fails: back to the popup. Input locked while the booster plays.`,`Quảng cáo hoặc giao dịch lỗi: quay lại popup. Khóa thao tác khi công cụ đang chạy.`)
       ])));
@@ -1437,35 +1437,35 @@ function view(l){
       t(`The key lies in the room like any item, on a layer: it can be buried under other items. It is tapped by the same rule (top-most item at the finger, any visible part).`,`Chìa nằm trong phòng như một món đồ, có lớp riêng: có thể bị vùi dưới đồ khác. Chạm chìa theo đúng luật chạm món (món trên cùng tại điểm chạm, phần nào lộ cũng chạm được).`),
       t(`Tap the key: it flies straight to its padlock. It never goes to a box or the tray, and it does not count as an item for the score or the win check.`,`Chạm chìa: chìa bay thẳng tới ổ khoá. Chìa không vào giỏ, không xuống khay, và không tính là món đồ khi tính điểm hay kiểm tra thắng.`),
       t(`The chest opens: its items become normal room items. They are part of the boxes' need from the start of the level.`,`Rương mở: đồ bên trong thành đồ bình thường trong phòng. Các món này đã nằm trong need của giỏ ngay từ đầu màn.`),
-      t(`Two locks in one level: key and padlock share a color. Max locks per level: TBD.`,`Có 2 ổ khoá trong một màn: chìa và ổ khoá cùng màu. Số ổ khoá tối đa mỗi màn: TBD.`),
+      t(`Two locks in one level: key and padlock share a color. Max locks per level: 3, set in the level config.`,`Có 2 ổ khoá trong một màn: chìa và ổ khoá cùng màu. Số ổ khoá tối đa mỗi màn: 3, đặt trong level config.`),
       t(`Level generator: the key is never inside its own chest, and the solver bot taps the key as one move with no tray use.`,`Sinh màn: chìa không bao giờ nằm trong chính rương của nó. Bot kiểm tra màn tính chạm chìa là một nước đi, không dùng ô khay.`),
       fsLine(`the key is unreachable (for example inside another locked chest). The chest opens by itself.`,`chìa không thể lấy được (ví dụ nằm trong một rương khác đang khoá). Rương tự mở.`)
-    ]),unlock('TBD'),demo('keyLock'))+
+    ]),unlock(7),demo('keyLock'))+
     ent(N.el2,ul([
       t(`A blanket covers one furniture zone. The items under it cannot be seen or tapped.`,`Một tấm phủ (chăn, khăn) phủ kín một vùng đồ đạc. Đồ bên dưới không nhìn thấy và không chạm được.`),
       t(`On the blanket: the icon of one item type and a number N.`,`Trên tấm phủ có biểu tượng của một loại đồ và con số N.`),
       t(`Each item of that type that enters its box lowers N by 1. Items that jump in from the tray count too. An item that goes to the tray does not count.`,`Mỗi món loại đó vào giỏ thì N giảm 1. Món từ khay nhảy vào giỏ cũng được tính. Món xuống khay thì không tính.`),
       t(`N = 0: the blanket lifts off. The items under it become normal room items.`,`N = 0: tấm phủ được nhấc đi. Đồ bên dưới thành đồ bình thường trong phòng.`),
-      t(`The blanket's type is always in the box queue, and at least N items of it are outside the blanket. N: TBD per level.`,`Loại ghi trên tấm phủ luôn có trong hàng đợi giỏ, và có ít nhất N món loại đó nằm ngoài tấm phủ. N: TBD theo màn.`),
+      t(`The blanket's type is always in the box queue, and at least 1 item of it is outside the blanket.`,`Loại ghi trên tấm phủ luôn có trong hàng đợi giỏ, và có ít nhất 1 món loại đó nằm ngoài tấm phủ.`),
       fsLine(`fewer than N items of the blanket's type are left that the player can reach. The blanket lifts by itself.`,`số món loại đó người chơi còn lấy được ít hơn N. Tấm phủ tự nhấc đi.`)
-    ]),unlock('TBD'),demo('blanket'))+
+    ]),unlock(17),demo('blanket'))+
     ent(N.el3,ul([
       t(`A drawer (box, basket) in the room holds a stack of items. Only the top item sticks out. A number shows how many items are still inside.`,`Một ngăn chứa (ngăn kéo, hộp, rổ) trong phòng chứa một chồng đồ. Chỉ món trên cùng nhô ra. Con số cho biết còn bao nhiêu món bên trong.`),
       t(`The top item is tapped like any item and follows the normal rule (box or tray).`,`Món trên cùng chạm như món bình thường và theo đúng luật (vào giỏ hoặc xuống khay).`),
       t(`When it leaves, the next item pops up after 0.3 s and the number goes down by 1.`,`Khi món đó rời đi, món kế tiếp trồi lên sau 0.3 giây và con số giảm 1.`),
       t(`Items in the room can lie on top of the drawer. Then the top item is free only by the normal 9-point rule.`,`Đồ trong phòng có thể nằm đè lên ngăn chứa. Khi đó món trên cùng chỉ được coi là lộ theo luật 9 điểm như bình thường.`),
-      t(`Empty: the drawer disappears. Items per drawer: TBD (2–4 suggested).`,`Hết đồ: ngăn chứa biến mất. Số món mỗi ngăn: TBD (đề xuất 2–4).`),
+      t(`Empty: the drawer disappears. Items per drawer: 2 to 4, set in the level config.`,`Hết đồ: ngăn chứa biến mất. Số món mỗi ngăn: 2 đến 4, đặt trong level config.`),
       t(`The player sees only the top item, so the order inside is a choice: take an item now even if its box is not open, or leave the drawer for later.`,`Người chơi chỉ thấy món trên cùng nên thứ tự bên trong tạo ra lựa chọn: lấy món đó ngay dù giỏ chưa mở, hay để ngăn chứa lại sau.`),
       t(`Level generator: the solver bot sees the drawer order and plays it as a stack.`,`Sinh màn: bot kiểm tra màn biết thứ tự trong ngăn và chơi theo dạng chồng.`)
-    ]),unlock('TBD'),demo('drawer'))+
+    ]),unlock(12),demo('drawer'))+
     ent(N.el4,ul([
       t(`Two items are tied with a ribbon (or tape). The ribbon is drawn between them. The items keep their own look.`,`Hai món bị buộc với nhau bằng dây ruy băng (hoặc băng keo). Sợi dây nối giữa hai món. Hai món vẫn giữ nguyên hình.`),
       t(`The pair can be tapped only when both items are free (9-point rule). Tapping a pair with a covered item: the pair shakes and nothing is picked.`,`Chỉ chạm được khi cả hai món đều lộ (luật 9 điểm). Chạm vào cặp có một món còn bị che: cặp rung nhẹ, không món nào được nhặt.`),
       t(`Tap either item: the ribbon snaps and both are picked, the tapped item first, the other 0.15 s later.`,`Chạm một trong hai món: dây đứt và cả hai được nhặt, món được chạm trước, món kia sau 0.15 giây.`),
       t(`Each item follows the normal rule on its own (box or tray). One tap can use up to 2 tray slots. The lose check runs after both items land.`,`Mỗi món tự theo luật bình thường (vào giỏ hoặc xuống khay). Một lần chạm có thể dùng tới 2 ô khay. Kiểm tra thua chạy sau khi cả hai món đã vào chỗ.`),
       t(`Hold an item of the pair: the tooltip shows both box types.`,`Giữ ngón tay lên một món của cặp: hiện tên giỏ của cả hai món.`),
-      t(`The two items are usually of different types. Pairs per level: TBD.`,`Hai món thường khác loại. Số cặp mỗi màn: TBD.`)
-    ]),unlock('TBD'),demo('tied'))+
+      t(`The two items are usually of different types. Pairs per level: set in the level config.`,`Hai món thường khác loại. Số cặp mỗi màn: đặt trong level config.`)
+    ]),unlock(22),demo('tied'))+
     ent(nm('Fail-safe','Cơ chế chống kẹt'),ul([
       t(`${P.el1} and ${P.el2} hide items behind a condition. A badly built level could leave the player with nothing to tap.`,`${P.el1} và ${P.el2} giấu đồ sau một điều kiện. Một màn sinh lỗi có thể khiến người chơi không còn gì để chạm.`),
       t(`The game treats these cases as a stuck:`,`Trò chơi coi các trường hợp sau là bị kẹt:`)+ol([
@@ -1480,20 +1480,20 @@ function view(l){
   B['booster-mechanics']=
     ent(N.bo1,ul([
       t(`Tap: the game picks a target item and highlights the area around it. The rest of the room dims.`,`Chạm: game chọn một món mục tiêu và làm sáng vùng quanh món đó. Phần còn lại của phòng tối đi.`),
-      t(`The area is a circle. The target is inside it but not at its center (random offset, up to 40% of the radius), so the player still has to find it. Radius: TBD.`,`Vùng sáng là một hình tròn. Món mục tiêu nằm trong vùng nhưng không nằm ở tâm (lệch ngẫu nhiên, tối đa 40% bán kính), nên người chơi vẫn phải tự tìm. Bán kính: TBD.`),
+      t(`The area is a circle. The target is inside it but not at its center (random offset, up to 40% of the radius), so the player still has to find it. Radius: 5.`,`Vùng sáng là một hình tròn. Món mục tiêu nằm trong vùng nhưng không nằm ở tâm (lệch ngẫu nhiên, tối đa 40% bán kính), nên người chơi vẫn phải tự tìm. Bán kính: 5.`),
       t(`Target, in this order:`,`Chọn mục tiêu theo thứ tự:`)+ol([
         t(`A free item that matches an open box. Pick the box closest to full (highest have/need).`,`Một món lộ ra và khớp giỏ đang mở. Chọn giỏ gần đầy nhất (have/need cao nhất).`),
         t(`None: a matching item that is covered. The area shows where to dig.`,`Không có: một món khớp giỏ nhưng đang bị che. Vùng sáng chỉ chỗ cần bới.`),
         t(`None: the key of a chest that holds a matching item.`,`Không có: chìa của rương đang chứa món khớp giỏ.`)
       ]),
-      t(`The highlight stays until the player taps an item inside the area, or for TBD seconds. If the camera is zoomed in, it pans to the area.`,`Vùng sáng giữ tới khi người chơi chạm một món trong vùng, hoặc trong TBD giây. Nếu camera đang phóng to, camera tự di chuyển tới vùng đó.`),
+      t(`The highlight stays until the player taps an item inside the area, or for 30 seconds. If the camera is zoomed in, it pans to the area.`,`Vùng sáng giữ tới khi người chơi chạm một món trong vùng, hoặc trong 30 giây. Nếu camera đang phóng to, camera tự di chuyển tới vùng đó.`),
       t(`Not the same as the idle hint in 1.2: the idle hint marks one exact item after 8 s. This booster marks an area.`,`Khác với gợi ý tự động ở mục 1.2: gợi ý tự động chỉ đúng một món sau 8 giây. Công cụ này chỉ một vùng.`),
       withEl+':'+ul([
         t(`${P.el1}: never points inside a locked chest. Points to the key instead (step 3).`,`${P.el1}: không chỉ vào rương đang khoá. Chỉ vào chìa (bước 3).`),
         t(`${P.el2}: never points under a blanket.`,`${P.el2}: không chỉ vào dưới tấm phủ.`),
         t(`${P.el3}: can point to the top item of a drawer.`,`${P.el3}: có thể chỉ vào món trên cùng của ngăn chứa.`)
       ])
-    ]),unlockB('TBD'),demo('hintB'))+
+    ]),unlockB(3),demo('hintB'))+
     ent(N.bo2,ul([
       t(`Tap: up to 3 items of one open box fly into it, buried items too.`,`Chạm: tối đa 3 món của một giỏ đang mở bay vào giỏ, kể cả món bị vùi.`),
       t(`Target box, in this order:`,`Chọn giỏ theo thứ tự:`)+ol([
@@ -1510,7 +1510,7 @@ function view(l){
         t(`${P.el3}: can take items still inside a drawer. The stack moves up.`,`${P.el3}: lấy được cả món còn trong ngăn chứa. Chồng đồ dồn lên.`),
         t(`${P.el4}: taking one item of a pair cuts the ribbon. The other item stays where it is as a normal item.`,`${P.el4}: lấy một món của cặp thì dây đứt. Món còn lại ở nguyên chỗ và thành món bình thường.`)
       ])
-    ]),unlockB('TBD'),demo('magnetB'))+
+    ]),unlockB(6),demo('magnetB'))+
     ent(N.bo3,ul([
       t(`Tap: a 4th box position opens on the right with the next type in the box queue.`,`Chạm: vị trí giỏ thứ 4 mở ra bên phải với loại kế tiếp trong hàng đợi giỏ.`),
       t(`Tray items of that type jump in, with the normal combo.`,`Các món loại đó trong khay nhảy vào giỏ, có tính combo như bình thường.`),
@@ -1520,7 +1520,7 @@ function view(l){
         t(`${P.el2}: items that jump into the new box count for the blanket.`,`${P.el2}: món nhảy vào giỏ mới được tính cho tấm phủ.`),
         t(`Other elements: no change.`,`Các yếu tố khác: không thay đổi.`)
       ])
-    ]),unlockB('TBD'),demo('extraBasket'));
+    ]),unlockB(9),demo('extraBasket'));
 
   /* ===== 2. FTUE & tutorial ===== */
   B['ftue--tutorial']=`<p class="sec-intro">${t(
@@ -1597,28 +1597,28 @@ function view(l){
   B['element-tutorial']=table(t('Element tutorial','Hướng dẫn yếu tố đặc biệt'),
     [t('Element','Yếu tố'),t('Popup text','Nội dung popup'),t('Unlocks at level','Mở ở màn')],
     [
-      [N.el1,popup('Find the key<br>to open the chest','Tìm chìa khoá<br>để mở rương'),lvl('TBD')],
-      [N.el3,popup('Only the top item<br>comes out first','Món trên cùng<br>ra trước'),lvl('TBD')],
-      [N.el2,popup('Fill this box<br>to lift the blanket','Bỏ đồ vào giỏ này<br>để nhấc tấm phủ'),lvl('TBD')],
-      [N.el4,popup('Tied items<br>leave together','Đồ bị buộc<br>đi cùng nhau'),lvl('TBD')]
+      [N.el1,popup('Find the key<br>to open the chest','Tìm chìa khoá<br>để mở rương'),lvl(7)],
+      [N.el3,popup('Only the top item<br>comes out first','Món trên cùng<br>ra trước'),lvl(12)],
+      [N.el2,popup('Fill this box<br>to lift the blanket','Bỏ đồ vào giỏ này<br>để nhấc tấm phủ'),lvl(17)],
+      [N.el4,popup('Tied items<br>leave together','Đồ bị buộc<br>đi cùng nhau'),lvl(22)]
     ]);
 
   /* PER GAME: one row per booster */
   B['booster-tutorial']=table(t('Booster tutorial','Hướng dẫn công cụ hỗ trợ'),
     [t('Booster','Công cụ'),t('Popup text','Nội dung popup'),t('Unlocks at level','Mở ở màn'),t('Free boosters','Số lượt tặng')],
     [
-      [N.bo1,popup('Not sure where to look? Tap Hint!','Không biết tìm ở đâu? Chạm Gợi ý!'),lvl('TBD'),lvl(3)],
-      [N.bo2,popup('Pull 3 items into a box!','Hút 3 món vào giỏ!'),lvl('TBD'),lvl(3)],
-      [N.bo3,popup('Open one more box!','Mở thêm một giỏ!'),lvl('TBD'),lvl(3)]
+      [N.bo1,popup('Not sure where to look? Tap Hint!','Không biết tìm ở đâu? Chạm Gợi ý!'),lvl(3),lvl(3)],
+      [N.bo2,popup('Pull 3 items into a box!','Hút 3 món vào giỏ!'),lvl(6),lvl(3)],
+      [N.bo3,popup('Open one more box!','Mở thêm một giỏ!'),lvl(9),lvl(3)]
     ]);
 
   /* PER GAME: every element and booster with its unlock level, sorted by level */
   const stops=[
     [1,t('First tutorial: tap to sort','Hướng dẫn đầu tiên: chạm để xếp'),'ftue','ftue-steps','FTUE'],
-    ['TBD',P.bo1,'boost','booster-mechanics'],['TBD',P.el1,'elem','elements-mechanics'],
-    ['TBD',P.bo2,'boost','booster-mechanics'],['TBD',P.el3,'elem','elements-mechanics'],
-    ['TBD',P.el2,'elem','elements-mechanics'],['TBD',P.bo3,'boost','booster-mechanics'],
-    ['TBD',P.el4,'elem','elements-mechanics']
+    [3,P.bo1,'boost','booster-mechanics'],[6,P.bo2,'boost','booster-mechanics'],
+    [7,P.el1,'elem','elements-mechanics'],[9,P.bo3,'boost','booster-mechanics'],
+    [12,P.el3,'elem','elements-mechanics'],[17,P.el2,'elem','elements-mechanics'],
+    [22,P.el4,'elem','elements-mechanics']
   ];
   B['ftue--tutorial:after']=`<div class="glance">
     <h4>${t('Unlock order at a glance','Thứ tự mở khóa theo màn')}</h4>
@@ -2295,12 +2295,20 @@ function view(l){
   /* Add one day() block per day, newest first, with one ent per area changed */
   const day=(title,body)=>`<div class="sub"><h3><span>${title}</span></h3>${body}</div>`;
   B['change-note']=`<p class="sec-intro">${t('Changes made to this GDD, newest day first.','Các thay đổi của tài liệu này, ngày mới nhất ở trên cùng.')}</p>`+
+    day(t('18 Dec 2026','18/12/2026'),
+      ent(t('Unlocks and numbers','Mở khóa và thông số'),ul([
+        t(`Boosters unlock at levels 3, 6, 9: ${P.bo1}, ${P.bo2}, ${P.bo3}.`,`Công cụ mở ở màn 3, 6, 9: ${P.bo1}, ${P.bo2}, ${P.bo3}.`),
+        t(`Elements unlock at levels 7, 12, 17, 22: ${P.el1}, ${P.el3}, ${P.el2}, ${P.el4}.`,`Yếu tố mở ở màn 7, 12, 17, 22: ${P.el1}, ${P.el3}, ${P.el2}, ${P.el4}.`),
+        t(`Element counts: up to 3 locks, at least 1 item outside the blanket, 2 to 4 items per drawer, tied pairs set in the level config.`,`Số lượng yếu tố: tối đa 3 ổ khoá, ít nhất 1 món ngoài tấm phủ, 2 đến 4 món mỗi ngăn, số cặp đồ dính đặt trong level config.`),
+        t(`${P.bo1}: radius 5, lasts 30 seconds.`,`${P.bo1}: bán kính 5, giữ 30 giây.`),
+        t(`Revive gives 1 ${P.bo2} + 1 ${P.bo3}.`,`Hồi sinh tặng 1 ${P.bo2} + 1 ${P.bo3}.`)
+      ])))+
     day(t('17 Dec 2026','17/12/2026'),
       ent(t('Elements and boosters','Yếu tố và công cụ hỗ trợ'),ul([
         t(`1.4: 4 elements (Key & Lock, Blanket, Drawer, Tied pair) with rules, fail-safe and demos. All of them sit in the room; items never change shape or color.`,`Mục 1.4: 4 yếu tố (Chìa và khoá, Tấm phủ, Ngăn chứa, Đồ dính nhau) kèm luật, chống kẹt và minh họa. Mọi yếu tố nằm ở căn phòng; món đồ không đổi hình hay màu.`),
         t(`1.5: 3 boosters (Hint, Magnet, Extra Basket) with rules, element cases and demos.`,`Mục 1.5: 3 công cụ (Gợi ý, Nam châm, Thêm giỏ) kèm luật, cách xử lý yếu tố và minh họa.`),
         t(`2.4, 2.5, 3.3, 3.4 and section 4: tutorials, looks, animations and SFX for them.`,`Mục 2.4, 2.5, 3.3, 3.4 và mục 4: hướng dẫn, hình ảnh, chuyển động và âm thanh cho chúng.`),
-        t(`Still TBD: unlock levels and per-level counts.`,`Còn TBD: màn mở khóa và số lượng mỗi màn.`)
+        t(`Unlock levels and per-level counts: see the 18 Dec 2026 note.`,`Màn mở khóa và số lượng mỗi màn: xem ghi chú ngày 18/12/2026.`)
       ]))+
       ent(t('New document','Tài liệu mới'),ul([
         t(`Created this GDD from the template.`,`Tạo tài liệu này từ template.`),
