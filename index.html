@@ -1159,7 +1159,7 @@ function view(l){
       t(`The player digs through the pile, choosing which items to take now and which to leave for later boxes.`,`Người chơi bới đống đồ, chọn món nào lấy ngay và món nào để dành cho các giỏ sau.`)
     ]))+
     ent(t('One turn','Một lượt'),ol([
-      t(`The player taps an item that is not fully covered.`,`Người chơi chạm vào một món đồ chưa bị che hết.`),
+      t(`The player taps a free item: no other item lies on top of it.`,`Người chơi chạm vào một món lộ ra: không có món nào đè lên nó.`),
       t(`An open box with the same type and have &lt; need: have + 1, the item flies into the box.`,`Có giỏ đang mở cùng loại và have &lt; need: have + 1, món đồ bay vào giỏ.`),
       t(`No such box: the item goes to the first free tray slot.`,`Không có giỏ nào như vậy: món đồ xuống ô trống đầu tiên của khay.`),
       t(`A box reaches have = need: it closes and the next box in the queue opens there. Every tray item of that type jumps in. If this fills the new box too, the next one opens (chain).`,`Giỏ đạt have = need: giỏ đóng và giỏ kế tiếp trong hàng đợi mở ra ở đó. Mọi món cùng loại trong khay nhảy vào. Nếu việc này làm đầy luôn giỏ mới thì giỏ tiếp theo mở ra (dây chuyền).`),
@@ -1176,8 +1176,10 @@ function view(l){
     ent(nm('Room and item pile','Căn phòng và đống đồ'),ul([
       t(`The play area is a room. Items lie in piles on furniture zones (bed, table, rug…). Each item has: type, look variant, position, rotation, size and layer.`,`Vùng chơi là một căn phòng. Đồ nằm thành đống trên các vùng đồ đạc (giường, bàn, thảm…). Mỗi món có: loại, biến thể hình, vị trí, góc xoay, kích cỡ và lớp (layer).`),
       t(`A higher layer is drawn on top. Items on top cover items below.`,`Lớp cao hơn nằm trên. Món ở trên che món ở dưới.`),
-      t(`Tap: the game picks the top-most item under the finger, using the item's real outline (pixel mask). A covered item can be tapped wherever a part of it shows.`,`Chạm: game chọn món nằm trên cùng tại điểm chạm, theo đúng đường viền hình của món (mask điểm ảnh). Món bị che vẫn chạm được ở bất kỳ phần nào còn lộ ra.`),
-      t(`Free item: at least 1 of 9 sample points on the item (center + 8 around it) is not covered by a higher item. The level generator and the hint use this rule.`,`Món lộ ra: có ít nhất 1 trong 9 điểm mẫu trên món (tâm + 8 điểm quanh) không bị món lớp trên che. Bộ sinh màn và gợi ý dùng luật này.`),
+      t(`Tap: the game finds the top-most item under the finger, using the item's real outline (pixel mask).`,`Chạm: game tìm món nằm trên cùng tại điểm chạm, theo đúng đường viền hình của món (mask điểm ảnh).`),
+      t(`Only a free item can be picked. The player must first clear every item lying on top of it (to a box or to the tray), then pick the item below.`,`Chỉ nhặt được món lộ ra. Người chơi phải dọn hết các món đang đè lên trước (vào giỏ hoặc xuống khay), rồi mới nhặt được món bên dưới.`),
+      t(`Tap on a covered item (a part of it shows, but something lies on it): nothing is picked. The item shakes, and the items on top of it flash for 0.4 s so the player sees what to clear first. No move is used and nothing goes to the tray.`,`Chạm vào món đang bị đè (còn lộ một phần nhưng có món nằm trên): không nhặt được. Món đó rung nhẹ, các món đang đè lên nó nháy sáng 0.4 giây để người chơi biết cần dọn món nào trước. Không tốn lượt, không có gì xuống khay.`),
+      t(`Free item: no item on a higher layer overlaps its outline. Once the last item on top of it is taken, it becomes free at once. The tap, the level generator, the hint and the bots all use this rule.`,`Món lộ ra: không có món nào ở lớp cao hơn chồng lên đường viền của nó. Khi món cuối cùng đè lên được lấy đi, món đó lộ ra ngay. Thao tác chạm, bộ sinh màn, gợi ý và bot đều dùng luật này.`),
       t(`Camera: pinch to zoom from ×1 to ×2.6, drag to look around. At ×1 the view is centered.`,`Camera: véo để phóng to từ ×1 đến ×2.6, kéo để nhìn quanh. Ở ×1 khung nhìn tự căn giữa.`)
     ]))+
     ent(nm('Boxes and box queue','Giỏ và hàng đợi giỏ'),ul([
@@ -1434,7 +1436,7 @@ function view(l){
       `Mọi yếu tố đều nằm ở căn phòng, không nằm trên món đồ: món đồ luôn giữ nguyên hình và màu. Độ khó nằm ở chỗ đồ bị giấu, không nằm ở việc đồ trông thế nào.`)}</p>`+
     ent(N.el1,ul([
       t(`A chest (or cabinet) with a padlock. The items inside are dimmed and cannot be tapped. Holding one shows the padlock.`,`Một cái rương (hoặc tủ) có ổ khoá. Đồ bên trong bị làm mờ và không chạm được. Giữ ngón tay lên món bên trong thì hiện biểu tượng ổ khoá.`),
-      t(`The key lies in the room like any item, on a layer: it can be buried under other items. It is tapped by the same rule (top-most item at the finger, any visible part).`,`Chìa nằm trong phòng như một món đồ, có lớp riêng: có thể bị vùi dưới đồ khác. Chạm chìa theo đúng luật chạm món (món trên cùng tại điểm chạm, phần nào lộ cũng chạm được).`),
+      t(`The key lies in the room like any item, on a layer: it can be buried under other items. It follows the same rule: it can be tapped only when nothing lies on top of it.`,`Chìa nằm trong phòng như một món đồ, có lớp riêng: có thể bị vùi dưới đồ khác. Chìa theo đúng luật chạm món: chỉ chạm được khi không còn món nào đè lên.`),
       t(`Tap the key: it flies straight to its padlock. It never goes to a box or the tray, and it does not count as an item for the score or the win check.`,`Chạm chìa: chìa bay thẳng tới ổ khoá. Chìa không vào giỏ, không xuống khay, và không tính là món đồ khi tính điểm hay kiểm tra thắng.`),
       t(`The chest opens: its items become normal room items. They are part of the boxes' need from the start of the level.`,`Rương mở: đồ bên trong thành đồ bình thường trong phòng. Các món này đã nằm trong need của giỏ ngay từ đầu màn.`),
       t(`Two locks in one level: key and padlock share a color. Max locks per level: 3, set in the level config.`,`Có 2 ổ khoá trong một màn: chìa và ổ khoá cùng màu. Số ổ khoá tối đa mỗi màn: 3, đặt trong level config.`),
@@ -1453,14 +1455,14 @@ function view(l){
       t(`A drawer (box, basket) in the room holds a stack of items. Only the top item sticks out. A number shows how many items are still inside.`,`Một ngăn chứa (ngăn kéo, hộp, rổ) trong phòng chứa một chồng đồ. Chỉ món trên cùng nhô ra. Con số cho biết còn bao nhiêu món bên trong.`),
       t(`The top item is tapped like any item and follows the normal rule (box or tray).`,`Món trên cùng chạm như món bình thường và theo đúng luật (vào giỏ hoặc xuống khay).`),
       t(`When it leaves, the next item pops up after 0.3 s and the number goes down by 1.`,`Khi món đó rời đi, món kế tiếp trồi lên sau 0.3 giây và con số giảm 1.`),
-      t(`Items in the room can lie on top of the drawer. Then the top item is free only by the normal 9-point rule.`,`Đồ trong phòng có thể nằm đè lên ngăn chứa. Khi đó món trên cùng chỉ được coi là lộ theo luật 9 điểm như bình thường.`),
+      t(`Items in the room can lie on top of the drawer. Then the drawer's top item is free only when nothing lies on it, as for any item.`,`Đồ trong phòng có thể nằm đè lên ngăn chứa. Khi đó món trên cùng của ngăn chỉ lộ ra khi không còn món nào đè lên, như mọi món khác.`),
       t(`Empty: the drawer disappears. Items per drawer: 2 to 4, set in the level config.`,`Hết đồ: ngăn chứa biến mất. Số món mỗi ngăn: 2 đến 4, đặt trong level config.`),
       t(`The player sees only the top item, so the order inside is a choice: take an item now even if its box is not open, or leave the drawer for later.`,`Người chơi chỉ thấy món trên cùng nên thứ tự bên trong tạo ra lựa chọn: lấy món đó ngay dù giỏ chưa mở, hay để ngăn chứa lại sau.`),
       t(`Level generator: the solver bot sees the drawer order and plays it as a stack.`,`Sinh màn: bot kiểm tra màn biết thứ tự trong ngăn và chơi theo dạng chồng.`)
     ]),unlock(12),demo('drawer'))+
     ent(N.el4,ul([
       t(`Two items are tied with a ribbon (or tape). The ribbon is drawn between them. The items keep their own look.`,`Hai món bị buộc với nhau bằng dây ruy băng (hoặc băng keo). Sợi dây nối giữa hai món. Hai món vẫn giữ nguyên hình.`),
-      t(`The pair can be tapped only when both items are free (9-point rule). Tapping a pair with a covered item: the pair shakes and nothing is picked.`,`Chỉ chạm được khi cả hai món đều lộ (luật 9 điểm). Chạm vào cặp có một món còn bị che: cặp rung nhẹ, không món nào được nhặt.`),
+      t(`The pair can be tapped only when both items are free (nothing on top of either). Tapping a pair with a covered item: the pair shakes and nothing is picked.`,`Chỉ chạm được khi cả hai món đều lộ (không món nào bị đè). Chạm vào cặp có một món còn bị che: cặp rung nhẹ, không món nào được nhặt.`),
       t(`Tap either item: the ribbon snaps and both are picked, the tapped item first, the other 0.15 s later.`,`Chạm một trong hai món: dây đứt và cả hai được nhặt, món được chạm trước, món kia sau 0.15 giây.`),
       t(`Each item follows the normal rule on its own (box or tray). One tap can use up to 2 tray slots. The lose check runs after both items land.`,`Mỗi món tự theo luật bình thường (vào giỏ hoặc xuống khay). Một lần chạm có thể dùng tới 2 ô khay. Kiểm tra thua chạy sau khi cả hai món đã vào chỗ.`),
       t(`Hold an item of the pair: the tooltip shows both box types.`,`Giữ ngón tay lên một món của cặp: hiện tên giỏ của cả hai món.`),
@@ -1501,7 +1503,7 @@ function view(l){
         t(`Tie: the box closest to full (highest have/need).`,`Bằng nhau: giỏ gần đầy nhất (have/need cao nhất).`),
         t(`Tie: the leftmost box.`,`Vẫn bằng nhau: giỏ bên trái nhất.`)
       ]),
-      t(`Items taken = min(3, need − have), in this order: tray items, then free room items, then covered room items (top layer first).`,`Số món lấy = min(3, need − have), theo thứ tự: món trong khay, rồi món lộ trong phòng, rồi món bị che (lớp trên trước).`),
+      t(`Items taken = min(3, need − have), in this order: tray items, then free room items, then covered room items (top layer first). A covered item taken by the magnet frees the items under it as usual.`,`Số món lấy = min(3, need − have), theo thứ tự: món trong khay, rồi món lộ trong phòng, rồi món bị che (lớp trên trước). Món bị che được nam châm lấy đi thì các món bên dưới nó lộ ra như bình thường.`),
       t(`Items fly in one by one, 0.12 s apart. If the box fills, it closes and the next box opens as usual (tray jumps and combo work as normal).`,`Các món bay vào lần lượt, cách nhau 0.12 giây. Nếu giỏ đầy, giỏ đóng và giỏ kế tiếp mở như bình thường (món từ khay nhảy vào và combo vẫn tính).`),
       t(`Disabled when no open box has an item the magnet can reach.`,`Nút bị khoá khi không giỏ đang mở nào còn món mà nam châm lấy được.`),
       withEl+':'+ul([
@@ -1704,6 +1706,7 @@ function view(l){
     ['Booster Reward','ui',t('The player earns a booster','Người chơi nhận công cụ hỗ trợ'),0],
     ['Item Pick','core',t('The player taps an item','Người chơi chạm một món đồ'),1],
     ['Item To Box','core',t('An item lands in a box (pitch goes up with the box progress)','Món đồ vào giỏ (cao độ tăng theo tiến độ giỏ)'),1],
+    ['Blocked Tap','core',t('The player taps an item that something lies on','Người chơi chạm vào món đang bị đè'),1],
     ['Item To Tray','core',t('An item lands in the tray','Món đồ xuống khay'),1],
     ['Box Complete','core',t('A box is full','Một giỏ đầy'),2],
     ['Tray Combo','core',t('A tray item jumps into a new box (pitch goes up with the combo)','Món trong khay nhảy vào giỏ mới (cao độ tăng theo combo)'),1],
@@ -2302,6 +2305,11 @@ function view(l){
         t(`Element counts: up to 3 locks, at least 1 item outside the blanket, 2 to 4 items per drawer, tied pairs set in the level config.`,`Số lượng yếu tố: tối đa 3 ổ khoá, ít nhất 1 món ngoài tấm phủ, 2 đến 4 món mỗi ngăn, số cặp đồ dính đặt trong level config.`),
         t(`${P.bo1}: radius 5, lasts 30 seconds.`,`${P.bo1}: bán kính 5, giữ 30 giây.`),
         t(`Revive gives 1 ${P.bo2} + 1 ${P.bo3}.`,`Hồi sinh tặng 1 ${P.bo2} + 1 ${P.bo3}.`)
+      ]))+
+      ent(t('Stacked items','Đồ chồng lên nhau'),ul([
+        t(`An item can be picked only when nothing lies on top of it. The player clears the items on top first (to a box or the tray). 1.1, 1.2.`,`Chỉ nhặt được món khi không còn món nào đè lên. Người chơi phải dọn món ở trên trước (vào giỏ hoặc xuống khay). Mục 1.1, 1.2.`),
+        t(`Tapping a covered item: it shakes and the items on top flash. Nothing is picked. New SFX "Blocked Tap" (4).`,`Chạm món đang bị đè: món rung, các món đè lên nháy sáng, không nhặt được. Thêm SFX "Blocked Tap" (mục 4).`),
+        t(`The 9-point rule is replaced by "no item on top" in the key, drawer, tied pair and magnet rules.`,`Luật 9 điểm được thay bằng "không có món đè lên" trong luật chìa khoá, ngăn chứa, đồ dính nhau và nam châm.`)
       ])))+
     day(t('17 Dec 2026','17/12/2026'),
       ent(t('Elements and boosters','Yếu tố và công cụ hỗ trợ'),ul([
@@ -2324,7 +2332,7 @@ function view(l){
     ['A',t('Boxes','Giỏ'),t('3 boxes, each with a type and a have/need counter. The rest wait in the box queue.','3 giỏ, mỗi giỏ có một loại đồ và bộ đếm have/need. Các giỏ còn lại chờ trong hàng đợi.')],
     ['B',t('Tray','Khay chờ'),t('7 slots for items that match no open box. Full tray = lose.','7 ô cho món không khớp giỏ nào đang mở. Khay đầy là thua.')],
     ['C',t('Room','Căn phòng'),t('The play area with furniture zones where items pile up.','Vùng chơi với các vùng đồ đạc nơi đồ chồng thành đống.')],
-    ['D',t('Item pile','Đống đồ'),t('Socks, shirts, pants and caps on top of each other. Tap any visible part of an item.','Tất, áo, quần và mũ nằm chồng lên nhau. Chạm vào bất kỳ phần nào còn lộ của món.')],
+    ['D',t('Item pile','Đống đồ'),t('Socks, shirts, pants and caps on top of each other. Clear the items on top first; only an item with nothing on it can be picked.','Tất, áo, quần và mũ nằm chồng lên nhau. Phải dọn món ở trên trước; chỉ nhặt được món không bị đè.')],
     ['E',t('Free matching item','Món lộ ra khớp giỏ'),t('A free item whose box is open: tapping it fills the box.','Món lộ ra có giỏ đang mở: chạm vào thì món vào giỏ.')]
   ];
   const hero=`<div class="hero" id="top" data-sec="top" data-spy="top">
