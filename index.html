@@ -1417,13 +1417,13 @@ function view(l){
     ent(N.el1,ul([
       t(`One or more tray slots start locked. A locked slot shows a padlock and a number N. Locked slots sit at the right end of the tray. No item can go into a locked slot.`,`Một hoặc vài ô khay bị khóa khi bắt đầu màn. Ô khóa có ổ khoá và con số N. Ô khóa nằm ở cuối khay, bên phải. Không món nào vào được ô khóa.`),
       t(`The lose limit counts only open slots. Example: 7 slots with 1 locked, the tray is full at 6 items. The “Last tray slot left!” warning follows this limit.`,`Giới hạn thua chỉ tính ô đang mở. Ví dụ: khay 7 ô có 1 ô khóa thì khay đầy ở 6 món. Cảnh báo “Last tray slot left!” theo giới hạn này.`),
-      t(`N counts cleared item groups: each box that fills (have = need) lowers N by 1 on every locked slot. Each box in a chain counts. Boxes filled by a booster count too.`,`N đếm số nhóm item đã dọn xong: mỗi giỏ đầy (have = need) làm N của mọi ô khóa giảm 1. Mỗi giỏ trong một chuỗi đều được tính. Giỏ đầy nhờ công cụ hỗ trợ cũng được tính.`),
+      t(`N counts cleared boxes: a box lowers N by 1 on every locked slot when it is full (have = need) and has cleared off the screen. Each box in a chain counts. Boxes filled by a booster count too.`,`N đếm số giỏ đã dọn: một giỏ làm N của mọi ô khóa giảm 1 khi giỏ đã đầy (have = need) và đã clear khỏi màn hình. Mỗi giỏ trong một chuỗi đều được tính. Giỏ đầy nhờ công cụ hỗ trợ cũng được tính.`),
       t(`N = 0: the padlock pops and the slot opens for the rest of the level. The lose limit goes up by 1.`,`N = 0: ổ khoá bật ra và ô mở tới hết màn. Giới hạn thua tăng thêm 1.`),
       t(`Tap a locked slot: a tooltip shows “Fill N more boxes”.`,`Chạm ô khóa: hiện tooltip “Làm đầy thêm N giỏ”.`),
       t(`${P.el1} is not the RV Slot (1.3): the RV Slot still sits after the locked slots and opens with an ad. A locked slot cannot be opened with an ad.`,`${P.el1} khác Ô quảng cáo (mục 1.3): Ô quảng cáo vẫn nằm sau các ô khóa và mở bằng quảng cáo. Ô khóa không mở được bằng quảng cáo.`),
-      t(`Locked slots per level and N of each slot: set in the level config. Values: TBD.`,`Số ô khóa mỗi màn và N của từng ô: đặt trong level config. Giá trị: TBD.`),
+      t(`Locked slots per level and N of each slot: set per level in the level config.`,`Số ô khóa mỗi màn và N của từng ô: config theo từng level.`),
       t(`Level generator: N is less than the number of boxes in the level, so every locked slot opens before the last box. The solver bot plays with the open slots only, and gets a slot back when it opens.`,`Sinh màn: N nhỏ hơn số giỏ của màn, nên mọi ô khóa đều mở trước giỏ cuối cùng. Bot kiểm tra màn chỉ dùng các ô đang mở, và có thêm ô khi ô khóa mở.`)
-    ]),unlock(7),demo('lockSlot'))+
+    ]),unlock(17),demo('lockSlot'))+
     ent(N.el3,ul([
       t(`A drawer (box, basket) in the room holds a stack of items. Only the top item sticks out. A number shows how many items are still inside.`,`Một ngăn chứa (ngăn kéo, hộp, rổ) trong phòng chứa một chồng đồ. Chỉ món trên cùng nhô ra. Con số cho biết còn bao nhiêu món bên trong.`),
       t(`The top item is tapped like any item and follows the normal rule (box or tray).`,`Món trên cùng chạm như món bình thường và theo đúng luật (vào giỏ hoặc xuống khay).`),
@@ -1559,8 +1559,8 @@ function view(l){
   B['element-tutorial']=table(t('Element tutorial','Hướng dẫn yếu tố đặc biệt'),
     [t('Element','Yếu tố'),t('Popup text','Nội dung popup'),t('Unlocks at level','Mở ở màn')],
     [
-      [N.el1,popup('Fill boxes<br>to open this slot','Làm đầy giỏ<br>để mở ô này'),lvl(7)],
       [N.el3,popup('Only the top item<br>comes out first','Món trên cùng<br>ra trước'),lvl(12)],
+      [N.el1,popup('Fill boxes<br>to open this slot','Làm đầy giỏ<br>để mở ô này'),lvl(17)],
       [N.el4,popup('Tied items<br>leave together','Đồ bị buộc<br>đi cùng nhau'),lvl(22)]
     ]);
 
@@ -1577,8 +1577,8 @@ function view(l){
   const stops=[
     [1,t('First tutorial: tap to sort','Hướng dẫn đầu tiên: chạm để xếp'),'ftue','ftue-steps','FTUE'],
     [3,P.bo1,'boost','booster-mechanics'],[6,P.bo2,'boost','booster-mechanics'],
-    [7,P.el1,'elem','elements-mechanics'],[9,P.bo3,'boost','booster-mechanics'],
-    [12,P.el3,'elem','elements-mechanics'],
+    [9,P.bo3,'boost','booster-mechanics'],
+    [12,P.el3,'elem','elements-mechanics'],[17,P.el1,'elem','elements-mechanics'],
     [22,P.el4,'elem','elements-mechanics']
   ];
   B['ftue--tutorial:after']=`<div class="glance">
@@ -1617,7 +1617,7 @@ function view(l){
   B['element-object-concept']=
     ent(N.el1,params([
       [look,t('A tray slot with a closed wooden lid and a big padlock, the same size as a tray slot. A round badge on its corner shows N.','Ô khay có nắp gỗ đóng và ổ khoá lớn, cùng kích thước với ô khay. Huy hiệu tròn ở góc hiện con số N.')],
-      [an+' 1',t('A box fills: a small star flies from the box to the badge, the number bumps down.','Một giỏ đầy: ngôi sao nhỏ bay từ giỏ tới huy hiệu, con số nảy và giảm 1.')],
+      [an+' 1',t('A full box clears off the screen: a small star flies from it to the badge, the number bumps down.','Giỏ đầy clear khỏi màn hình: ngôi sao nhỏ bay từ giỏ tới huy hiệu, con số nảy và giảm 1.')],
       [an+' 2',t('N = 0: the padlock pops open and drops with a puff, the lid slides off (0.3 s), the slot glows once.','N = 0: ổ khoá bật ra và rơi kèm làn khói, nắp trượt ra (0.3 giây), ô sáng lên một lần.')],
       [an+' 3',t('Tap a locked slot: the padlock shakes and the tooltip shows.','Chạm ô khóa: ổ khoá rung và hiện tooltip.')]
     ]))+
@@ -2254,9 +2254,9 @@ function view(l){
     day(t('21 Dec 2026','21/12/2026'),
       ent(t('Locked slot','Ô khóa'),ul([
         t(`Removed the Key & Lock and Blanket elements, with their demos, tutorials, looks, SFX and fail-safe.`,`Bỏ yếu tố Chìa và khoá và Tấm phủ, cùng minh họa, hướng dẫn, hình ảnh, âm thanh và cơ chế chống kẹt của chúng.`),
-        t(`New element ${P.el1} (level 7): a tray slot locked with a number N. Each box that fills lowers N by 1. N = 0: the slot opens. 1.4, 2.4, 3.3, 4.`,`Yếu tố mới ${P.el1} (màn 7): ô khay bị khóa với con số N. Mỗi giỏ đầy làm N giảm 1. N = 0: ô được mở. Mục 1.4, 2.4, 3.3, 4.`),
-        t(`Elements now unlock at levels 7, 12, 22: ${P.el1}, ${P.el3}, ${P.el4}.`,`Yếu tố giờ mở ở màn 7, 12, 22: ${P.el1}, ${P.el3}, ${P.el4}.`),
-        t(`Locked slots per level and N: TBD in the level config.`,`Số ô khóa mỗi màn và N: TBD trong level config.`)
+        t(`New element ${P.el1} (level 17): a tray slot locked with a number N. Each box that is full and cleared off the screen lowers N by 1. N = 0: the slot opens. 1.4, 2.4, 3.3, 4.`,`Yếu tố mới ${P.el1} (màn 17): ô khay bị khóa với con số N. Mỗi giỏ đầy và đã clear khỏi màn hình làm N giảm 1. N = 0: ô được mở. Mục 1.4, 2.4, 3.3, 4.`),
+        t(`Elements now unlock at levels 12, 17, 22: ${P.el3}, ${P.el1}, ${P.el4}.`,`Yếu tố giờ mở ở màn 12, 17, 22: ${P.el3}, ${P.el1}, ${P.el4}.`),
+        t(`Locked slots per level and N: config per level.`,`Số ô khóa mỗi màn và N: config theo từng level.`)
       ])))+
     day(t('18 Dec 2026','18/12/2026'),
       ent(t('Unlocks and numbers','Mở khóa và thông số'),ul([
