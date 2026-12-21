@@ -869,36 +869,19 @@ function btapTracks(cls,t){return [[`.${cls}`,'opacity',[[0,0],[t,0],[t+.1,.9],[
 function bbtn(glyph){return `<g class="bbtn"><circle cx="182" cy="98" r="11" style="fill:var(--ink)"/><text x="182" y="98" dy=".35em" style="font:800 13px var(--display);text-anchor:middle;fill:var(--surface)">${glyph}</text></g>`;}
 function bbtnTracks(t){return [['.bbtn','transform',[[t,'scale(1)'],[t+.1,'scale(.82)'],[t+.3,'scale(1)']]]];}
 Object.assign(DEMOS,{
-  keyLock:{D:6.6, /* dig out the key, it flies to the padlock, the chest opens */
-    svg:()=>bbin(0,1,['1/3','2/3'])+bbin(1,6,['0/2','1/2'])+bbin(2,3,['0/3'])+btray()+broom()+
-      bit(30,108,2)+bit(82,112,3)+bit(22,174,8)+bit(92,172,5)+
-      `<rect class="door" x="116" y="116" width="70" height="62" rx="9"/><rect x="116" y="116" width="70" height="14" rx="7" style="fill:#000;opacity:.18"/><rect x="146" y="126" width="10" height="8" rx="2" style="fill:#d9a43a"/>`+bit(136,150,6,'in6')+bit(164,146,7)+
-      `<g class="lock"><rect class="veil" x="116" y="116" width="70" height="62" rx="9"/>${padlock(151,146)}</g>`+
-      `<g class="key"><circle class="f4" cx="44" cy="150" r="6" style="stroke:var(--ink);stroke-width:1.5"/><rect class="f4" x="49" y="148" width="16" height="4" rx="1" style="stroke:var(--ink);stroke-width:1"/></g>`+
-      bit(56,144,1,'cov',12)+btap(56,144,'tp1')+btap(52,150,'tp2')+btap(136,150,'tp3')+puff(151,147),
+  lockSlot:{D:5.4, /* two boxes fill, the count on the locked tray slot hits 0, the slot opens */
+    svg:()=>bbin(0,2,['2/3','3/3'])+bbin(1,5,['1/2','2/2'])+bbin(2,7,['0/3'])+btray()+
+      bit(TS(0),62,7,'',9)+bit(TS(1),62,4,'',9)+bit(TS(2),62,7,'',9)+
+      `<g class="lks"><rect class="lkslot" x="169" y="50" width="24" height="24" rx="6"/>${padlock(181,60,true)}</g>`+cdBadge(189,50)+
+      broom()+bit(40,110,3)+bit(150,112,8)+bit(30,170,4)+bit(166,172,1)+
+      bit(70,140,2,'la')+bit(128,150,5,'lb')+
+      btap(70,140,'tp1')+btap(128,150,'tp2')+puff(181,62),
     tracks:()=>[
-      ...btapTracks('tp1',.6),...bfly('cov',.8,1.4,BI(0)-56,17-144),...bcntTracks('c0',[1.4]),
-      ...btapTracks('tp2',1.9),
-      ['.key','transform',[[2.1,T(0,0)],[2.3,T(0,-8,1.15)],[2.9,T(96,-4,1.15)],[3.1,T(96,-4,.4)]]],
-      ['.key','opacity',[[0,1],[3.0,1],[3.15,0]]],
-      ['.lock','opacity',[[0,1],[3.0,1],[3.35,0]]],
-      ...puffTracks(3.0),
-      ...btapTracks('tp3',3.9),...bfly('in6',4.1,4.7,BI(1)-136,17-150),...bcntTracks('c1',[4.7])
-    ]},
-  blanket:{D:7, /* items of the type on the blanket enter their box, the count hits 0, the blanket lifts */
-    svg:()=>bbin(0,2,['0/4','1/4','2/4','3/4'])+bbin(1,5,['0/3'])+bbin(2,7,['2/3'])+btray()+broom()+
-      bit(76,108,5)+bit(28,170,3)+bit(98,140,4)+bit(40,120,2,'pa')+bit(70,166,2,'pb')+
-      bit(130,128,6)+bit(160,150,2,'pc')+bit(138,168,8)+
-      `<g class="blk"><rect class="veil" x="110" y="100" width="80" height="84" rx="12"/><circle cx="150" cy="142" r="15" style="fill:#fff;opacity:.85;stroke:var(--ink);stroke-width:1.2;stroke-dasharray:3 2"/>${cloth(BK[2],2,150,142,0,.75)}${cdBadge(188,100)}</g>`+
-      btap(40,120,'tp1')+btap(70,166,'tp2')+btap(160,150,'tp3')+puff(150,142),
-    tracks:()=>[
-      ...btapTracks('tp1',.6),...bfly('pa',.8,1.4,BI(0)-40,17-120),
-      ...btapTracks('tp2',1.9),...bfly('pb',2.1,2.7,BI(0)-70,17-166),
-      ...cdTracks('.cdg',1.4,2.7),
-      ['.blk','transform',[[2.95,T(0,0)],[3.4,T(0,-24)]]],['.blk','opacity',[[0,1],[3.05,1],[3.4,0]]],
-      ...puffTracks(3.0),
-      ...btapTracks('tp3',4.0),...bfly('pc',4.2,4.8,BI(0)-160,17-150),
-      ...bcntTracks('c0',[1.4,2.7,4.8])
+      ...btapTracks('tp1',.6),...bfly('la',.8,1.4,BI(0)-70,17-140),...bcntTracks('c0',[1.4]),
+      ...btapTracks('tp2',2.0),...bfly('lb',2.2,2.8,BI(1)-128,17-150),...bcntTracks('c1',[2.8]),
+      ...cdTracks('.cdg',1.55,2.95),
+      ['.lks','opacity',[[0,1],[3.3,1],[3.6,0]]],['.cdg','opacity',[[0,1],[3.3,1],[3.6,0]]],
+      ...puffTracks(3.3)
     ]},
   drawer:{D:7.2, /* only the top item shows; taking it lets the next one pop up */
     svg:()=>bbin(0,1,['0/2','1/2','2/2'])+bbin(1,3,['0/2'])+bbin(2,5,['1/3'])+btray()+broom()+
@@ -1138,11 +1121,11 @@ function view(l){
   /* names reused across sections: rename to the game's elements and boosters, add or remove keys as needed */
   /* Bunny Tidy: elements and boosters */
   const N={
-    el1:nm('Key & Lock','Chìa và khoá'),el2:nm('Blanket','Tấm phủ'),el3:nm('Drawer','Ngăn chứa'),el4:nm('Tied pair','Đồ dính nhau'),
+    el1:nm('Locked slot','Ô khóa'),el3:nm('Drawer','Ngăn chứa'),el4:nm('Tied pair','Đồ dính nhau'),
     bo1:nm('Hint','Gợi ý'),bo2:nm('Magnet','Nam châm'),bo3:nm('Extra Basket','Thêm giỏ')
   };
   const P={ /* plain names for running text and tables */
-    el1:t('Key & Lock','Chìa và khoá'),el2:t('Blanket','Tấm phủ'),el3:t('Drawer','Ngăn chứa'),el4:t('Tied pair','Đồ dính nhau'),
+    el1:t('Locked slot','Ô khóa'),el3:t('Drawer','Ngăn chứa'),el4:t('Tied pair','Đồ dính nhau'),
     bo1:t('Hint','Gợi ý'),bo2:t('Magnet','Nam châm'),bo3:t('Extra Basket','Thêm giỏ')
   };
   const withEl=t('With elements','Khi gặp yếu tố đặc biệt');
@@ -1415,8 +1398,7 @@ function view(l){
     hand:t('The player taps a box deep in a queue. It jumps to a slot and clears at once.','Người chơi chạm vào một hộp nằm sâu trong hàng chờ. Hộp nhảy lên ô và được dọn ngay.'),
     shuffle:t('The queues mix, and a box that matches the conveyor comes to the top.','Các hàng chờ được xáo lại, một hộp hợp màu với băng chuyền được đưa lên đầu.'),
     magnet:t('The player taps a box in a slot. It pulls in its matching items, clears and frees the slot.','Người chơi chạm vào một hộp trong ô. Hộp hút hết vật phẩm cùng màu, biến mất và nhường lại ô.'),
-    keyLock:t('The player clears the item on top of the key. The key flies to the padlock and the chest opens.','Người chơi dọn món đè lên chìa. Chìa bay tới ổ khoá và rương mở ra.'),
-    blanket:t('Two items of the blanket’s type enter their box, the count hits 0 and the blanket lifts.','Hai món cùng loại ghi trên tấm phủ vào giỏ, con số về 0 và tấm phủ được nhấc lên.'),
+    lockSlot:t('Two boxes fill, the count on the locked slot hits 0 and the slot opens.','Hai giỏ đầy, con số trên ô khóa về 0 và ô được mở.'),
     drawer:t('Only the top item shows. Each time it is taken, the next one pops up.','Chỉ món trên cùng lộ ra. Mỗi lần lấy đi, món kế tiếp trồi lên.'),
     tied:t('The player taps one tied item. Both leave together: one to its box, one to the tray.','Người chơi chạm một món bị buộc. Cả hai đi cùng nhau: một món vào giỏ, một món xuống khay.'),
     hintB:t('The room dims except one area. The player still finds the item inside it.','Căn phòng tối đi trừ một vùng. Người chơi vẫn tự tìm món trong vùng đó.'),
@@ -1428,29 +1410,20 @@ function view(l){
   const demo=(k,c)=>{const cp=c||DCAP[k]||'';return DEMOS[k]?`<figure class="demo" data-demo="${k}"><div class="demo-box"><svg viewBox="0 0 200 196" role="img" aria-label="${esc(cp.replace(/<[^>]+>/g,''))}"><g class="scene">${DEMOS[k].svg()}</g></svg>`+
     `<button type="button" class="demo-btn" aria-pressed="false" aria-label="${esc(ui.pauseDemo)}"><svg class="i-pause" viewBox="0 0 12 12" aria-hidden="true"><rect x="1.5" y="1" width="3" height="10" rx="1"/><rect x="7.5" y="1" width="3" height="10" rx="1"/></svg><svg class="i-play" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 1.2v9.6L10.5 6z"/></svg></button></div>`+
     `<figcaption>${cp}</figcaption></figure>`:'';};
-  const fsSee=`<a href="#lock-fail-safe">${t('See “Fail-safe”.','Xem mục “Cơ chế chống kẹt”.')}</a>`;
-  const fsLine=(en,vi)=>`<b>${t('Fail-safe','Chống kẹt')}:</b> ${t(en,vi)} ${fsSee}`;
   /* PER GAME: one ent per element: ent(N.key, ul([...rules]), unlock(level), demo('key')) */
   B['elements-mechanics']=`<p class="sec-intro">${t(
-      `All elements live in the room, never on the items: an item always keeps its own shape and color. The challenge is where items are hidden, not what they look like.`,
-      `Mọi yếu tố đều nằm ở căn phòng, không nằm trên món đồ: món đồ luôn giữ nguyên hình và màu. Độ khó nằm ở chỗ đồ bị giấu, không nằm ở việc đồ trông thế nào.`)}</p>`+
+      `Elements live in the room or in the tray, never on the items: an item always keeps its own shape and color.`,
+      `Yếu tố nằm ở căn phòng hoặc ở khay, không nằm trên món đồ: món đồ luôn giữ nguyên hình và màu.`)}</p>`+
     ent(N.el1,ul([
-      t(`A chest (or cabinet) with a padlock. The items inside are dimmed and cannot be tapped. Holding one shows the padlock.`,`Một cái rương (hoặc tủ) có ổ khoá. Đồ bên trong bị làm mờ và không chạm được. Giữ ngón tay lên món bên trong thì hiện biểu tượng ổ khoá.`),
-      t(`The key lies in the room like any item, on a layer: it can be buried under other items. It follows the same rule: it can be tapped only when nothing lies on top of it.`,`Chìa nằm trong phòng như một món đồ, có lớp riêng: có thể bị vùi dưới đồ khác. Chìa theo đúng luật chạm món: chỉ chạm được khi không còn món nào đè lên.`),
-      t(`Tap the key: it flies straight to its padlock. It never goes to a box or the tray, and it does not count as an item for the score or the win check.`,`Chạm chìa: chìa bay thẳng tới ổ khoá. Chìa không vào giỏ, không xuống khay, và không tính là món đồ khi tính điểm hay kiểm tra thắng.`),
-      t(`The chest opens: its items become normal room items. They are part of the boxes' need from the start of the level.`,`Rương mở: đồ bên trong thành đồ bình thường trong phòng. Các món này đã nằm trong need của giỏ ngay từ đầu màn.`),
-      t(`Two locks in one level: key and padlock share a color. Max locks per level: 3, set in the level config.`,`Có 2 ổ khoá trong một màn: chìa và ổ khoá cùng màu. Số ổ khoá tối đa mỗi màn: 3, đặt trong level config.`),
-      t(`Level generator: the key is never inside its own chest, and the solver bot taps the key as one move with no tray use.`,`Sinh màn: chìa không bao giờ nằm trong chính rương của nó. Bot kiểm tra màn tính chạm chìa là một nước đi, không dùng ô khay.`),
-      fsLine(`the key is unreachable (for example inside another locked chest). The chest opens by itself.`,`chìa không thể lấy được (ví dụ nằm trong một rương khác đang khoá). Rương tự mở.`)
-    ]),unlock(7),demo('keyLock'))+
-    ent(N.el2,ul([
-      t(`A blanket covers one furniture zone. The items under it cannot be seen or tapped.`,`Một tấm phủ (chăn, khăn) phủ kín một vùng đồ đạc. Đồ bên dưới không nhìn thấy và không chạm được.`),
-      t(`On the blanket: the icon of one item type and a number N.`,`Trên tấm phủ có biểu tượng của một loại đồ và con số N.`),
-      t(`Each item of that type that enters its box lowers N by 1. Items that jump in from the tray count too. An item that goes to the tray does not count.`,`Mỗi món loại đó vào giỏ thì N giảm 1. Món từ khay nhảy vào giỏ cũng được tính. Món xuống khay thì không tính.`),
-      t(`N = 0: the blanket lifts off. The items under it become normal room items.`,`N = 0: tấm phủ được nhấc đi. Đồ bên dưới thành đồ bình thường trong phòng.`),
-      t(`The blanket's type is always in the box queue, and at least 1 item of it is outside the blanket.`,`Loại ghi trên tấm phủ luôn có trong hàng đợi giỏ, và có ít nhất 1 món loại đó nằm ngoài tấm phủ.`),
-      fsLine(`fewer than N items of the blanket's type are left that the player can reach. The blanket lifts by itself.`,`số món loại đó người chơi còn lấy được ít hơn N. Tấm phủ tự nhấc đi.`)
-    ]),unlock(17),demo('blanket'))+
+      t(`One or more tray slots start locked. A locked slot shows a padlock and a number N. Locked slots sit at the right end of the tray. No item can go into a locked slot.`,`Một hoặc vài ô khay bị khóa khi bắt đầu màn. Ô khóa có ổ khoá và con số N. Ô khóa nằm ở cuối khay, bên phải. Không món nào vào được ô khóa.`),
+      t(`The lose limit counts only open slots. Example: 7 slots with 1 locked, the tray is full at 6 items. The “Last tray slot left!” warning follows this limit.`,`Giới hạn thua chỉ tính ô đang mở. Ví dụ: khay 7 ô có 1 ô khóa thì khay đầy ở 6 món. Cảnh báo “Last tray slot left!” theo giới hạn này.`),
+      t(`N counts cleared item groups: each box that fills (have = need) lowers N by 1 on every locked slot. Each box in a chain counts. Boxes filled by a booster count too.`,`N đếm số nhóm item đã dọn xong: mỗi giỏ đầy (have = need) làm N của mọi ô khóa giảm 1. Mỗi giỏ trong một chuỗi đều được tính. Giỏ đầy nhờ công cụ hỗ trợ cũng được tính.`),
+      t(`N = 0: the padlock pops and the slot opens for the rest of the level. The lose limit goes up by 1.`,`N = 0: ổ khoá bật ra và ô mở tới hết màn. Giới hạn thua tăng thêm 1.`),
+      t(`Tap a locked slot: a tooltip shows “Fill N more boxes”.`,`Chạm ô khóa: hiện tooltip “Làm đầy thêm N giỏ”.`),
+      t(`${P.el1} is not the RV Slot (1.3): the RV Slot still sits after the locked slots and opens with an ad. A locked slot cannot be opened with an ad.`,`${P.el1} khác Ô quảng cáo (mục 1.3): Ô quảng cáo vẫn nằm sau các ô khóa và mở bằng quảng cáo. Ô khóa không mở được bằng quảng cáo.`),
+      t(`Locked slots per level and N of each slot: set in the level config. Values: TBD.`,`Số ô khóa mỗi màn và N của từng ô: đặt trong level config. Giá trị: TBD.`),
+      t(`Level generator: N is less than the number of boxes in the level, so every locked slot opens before the last box. The solver bot plays with the open slots only, and gets a slot back when it opens.`,`Sinh màn: N nhỏ hơn số giỏ của màn, nên mọi ô khóa đều mở trước giỏ cuối cùng. Bot kiểm tra màn chỉ dùng các ô đang mở, và có thêm ô khi ô khóa mở.`)
+    ]),unlock(7),demo('lockSlot'))+
     ent(N.el3,ul([
       t(`A drawer (box, basket) in the room holds a stack of items. Only the top item sticks out. A number shows how many items are still inside.`,`Một ngăn chứa (ngăn kéo, hộp, rổ) trong phòng chứa một chồng đồ. Chỉ món trên cùng nhô ra. Con số cho biết còn bao nhiêu món bên trong.`),
       t(`The top item is tapped like any item and follows the normal rule (box or tray).`,`Món trên cùng chạm như món bình thường và theo đúng luật (vào giỏ hoặc xuống khay).`),
@@ -1467,16 +1440,7 @@ function view(l){
       t(`Each item follows the normal rule on its own (box or tray). One tap can use up to 2 tray slots. The lose check runs after both items land.`,`Mỗi món tự theo luật bình thường (vào giỏ hoặc xuống khay). Một lần chạm có thể dùng tới 2 ô khay. Kiểm tra thua chạy sau khi cả hai món đã vào chỗ.`),
       t(`Hold an item of the pair: the tooltip shows both box types.`,`Giữ ngón tay lên một món của cặp: hiện tên giỏ của cả hai món.`),
       t(`The two items are usually of different types. Pairs per level: set in the level config.`,`Hai món thường khác loại. Số cặp mỗi màn: đặt trong level config.`)
-    ]),unlock(22),demo('tied'))+
-    ent(nm('Fail-safe','Cơ chế chống kẹt'),ul([
-      t(`${P.el1} and ${P.el2} hide items behind a condition. A badly built level could leave the player with nothing to tap.`,`${P.el1} và ${P.el2} giấu đồ sau một điều kiện. Một màn sinh lỗi có thể khiến người chơi không còn gì để chạm.`),
-      t(`The game treats these cases as a stuck:`,`Trò chơi coi các trường hợp sau là bị kẹt:`)+ol([
-        t(`A key cannot be reached (inside a locked chest or under a blanket that can no longer lift).`,`Một chìa không thể lấy được (nằm trong rương đang khoá hoặc dưới tấm phủ không còn mở được).`),
-        t(`A blanket needs more items of its type than the player can still reach.`,`Một tấm phủ cần nhiều món loại đó hơn số món người chơi còn lấy được.`),
-        t(`No item, key or pair in the room can be tapped, and the room is not empty.`,`Không còn món, chìa hay cặp nào trong phòng chạm được, trong khi phòng chưa trống.`)
-      ]),
-      t(`On a stuck: the blocking chest or blanket opens by itself with its normal animation. The level generator also rejects any seed where the solver bot hits a stuck.`,`Khi bị kẹt: rương hoặc tấm phủ đang chặn tự mở, với hiệu ứng mở bình thường. Bộ sinh màn cũng loại mọi seed mà bot kiểm tra gặp trường hợp kẹt.`)
-    ])).replace('<div class="ent">','<div class="ent" id="lock-fail-safe">');
+    ]),unlock(22),demo('tied'));
 
   /* PER GAME: one ent per booster: ent(N.key, ul([...]), unlockB(level), demo('key')) */
   B['booster-mechanics']=
@@ -1485,14 +1449,11 @@ function view(l){
       t(`The area is a circle. The target is inside it but not at its center (random offset, up to 40% of the radius), so the player still has to find it. Radius: 5.`,`Vùng sáng là một hình tròn. Món mục tiêu nằm trong vùng nhưng không nằm ở tâm (lệch ngẫu nhiên, tối đa 40% bán kính), nên người chơi vẫn phải tự tìm. Bán kính: 5.`),
       t(`Target, in this order:`,`Chọn mục tiêu theo thứ tự:`)+ol([
         t(`A free item that matches an open box. Pick the box closest to full (highest have/need).`,`Một món lộ ra và khớp giỏ đang mở. Chọn giỏ gần đầy nhất (have/need cao nhất).`),
-        t(`None: a matching item that is covered. The area shows where to dig.`,`Không có: một món khớp giỏ nhưng đang bị che. Vùng sáng chỉ chỗ cần bới.`),
-        t(`None: the key of a chest that holds a matching item.`,`Không có: chìa của rương đang chứa món khớp giỏ.`)
+        t(`None: a matching item that is covered. The area shows where to dig.`,`Không có: một món khớp giỏ nhưng đang bị che. Vùng sáng chỉ chỗ cần bới.`)
       ]),
       t(`The highlight stays until the player taps an item inside the area, or for 30 seconds. If the camera is zoomed in, it pans to the area.`,`Vùng sáng giữ tới khi người chơi chạm một món trong vùng, hoặc trong 30 giây. Nếu camera đang phóng to, camera tự di chuyển tới vùng đó.`),
       t(`Not the same as the idle hint in 1.2: the idle hint marks one exact item after 8 s. This booster marks an area.`,`Khác với gợi ý tự động ở mục 1.2: gợi ý tự động chỉ đúng một món sau 8 giây. Công cụ này chỉ một vùng.`),
       withEl+':'+ul([
-        t(`${P.el1}: never points inside a locked chest. Points to the key instead (step 3).`,`${P.el1}: không chỉ vào rương đang khoá. Chỉ vào chìa (bước 3).`),
-        t(`${P.el2}: never points under a blanket.`,`${P.el2}: không chỉ vào dưới tấm phủ.`),
         t(`${P.el3}: can point to the top item of a drawer.`,`${P.el3}: có thể chỉ vào món trên cùng của ngăn chứa.`)
       ])
     ]),unlockB(3),demo('hintB'))+
@@ -1507,8 +1468,7 @@ function view(l){
       t(`Items fly in one by one, 0.12 s apart. If the box fills, it closes and the next box opens as usual (tray jumps and combo work as normal).`,`Các món bay vào lần lượt, cách nhau 0.12 giây. Nếu giỏ đầy, giỏ đóng và giỏ kế tiếp mở như bình thường (món từ khay nhảy vào và combo vẫn tính).`),
       t(`Disabled when no open box has an item the magnet can reach.`,`Nút bị khoá khi không giỏ đang mở nào còn món mà nam châm lấy được.`),
       withEl+':'+ul([
-        t(`${P.el1}: skips items in a locked chest.`,`${P.el1}: bỏ qua đồ trong rương đang khoá.`),
-        t(`${P.el2}: skips items under a blanket. Items the magnet puts in a box count for the blanket.`,`${P.el2}: bỏ qua đồ dưới tấm phủ. Món nam châm đưa vào giỏ được tính cho tấm phủ.`),
+        t(`${P.el1}: a box the magnet fills counts for the locked slots.`,`${P.el1}: giỏ đầy nhờ nam châm được tính cho ô khóa.`),
         t(`${P.el3}: can take items still inside a drawer. The stack moves up.`,`${P.el3}: lấy được cả món còn trong ngăn chứa. Chồng đồ dồn lên.`),
         t(`${P.el4}: taking one item of a pair cuts the ribbon. The other item stays where it is as a normal item.`,`${P.el4}: lấy một món của cặp thì dây đứt. Món còn lại ở nguyên chỗ và thành món bình thường.`)
       ])
@@ -1519,7 +1479,7 @@ function view(l){
       t(`The 4th position stays for the rest of the level: when its box fills, the next type in the queue opens there, like the other 3.`,`Vị trí thứ 4 giữ tới hết màn: khi giỏ ở đó đầy, loại kế tiếp trong hàng đợi mở ra ở đó, giống 3 vị trí kia.`),
       t(`Once per level. Disabled when every type in the queue is already open.`,`Mỗi màn dùng 1 lần. Nút bị khoá khi mọi loại trong hàng đợi đều đã mở.`),
       withEl+':'+ul([
-        t(`${P.el2}: items that jump into the new box count for the blanket.`,`${P.el2}: món nhảy vào giỏ mới được tính cho tấm phủ.`),
+        t(`${P.el1}: a box that fills in the 4th position counts for the locked slots.`,`${P.el1}: giỏ đầy ở vị trí thứ 4 được tính cho ô khóa.`),
         t(`Other elements: no change.`,`Các yếu tố khác: không thay đổi.`)
       ])
     ]),unlockB(9),demo('extraBasket'));
@@ -1599,9 +1559,8 @@ function view(l){
   B['element-tutorial']=table(t('Element tutorial','Hướng dẫn yếu tố đặc biệt'),
     [t('Element','Yếu tố'),t('Popup text','Nội dung popup'),t('Unlocks at level','Mở ở màn')],
     [
-      [N.el1,popup('Find the key<br>to open the chest','Tìm chìa khoá<br>để mở rương'),lvl(7)],
+      [N.el1,popup('Fill boxes<br>to open this slot','Làm đầy giỏ<br>để mở ô này'),lvl(7)],
       [N.el3,popup('Only the top item<br>comes out first','Món trên cùng<br>ra trước'),lvl(12)],
-      [N.el2,popup('Fill this box<br>to lift the blanket','Bỏ đồ vào giỏ này<br>để nhấc tấm phủ'),lvl(17)],
       [N.el4,popup('Tied items<br>leave together','Đồ bị buộc<br>đi cùng nhau'),lvl(22)]
     ]);
 
@@ -1619,7 +1578,7 @@ function view(l){
     [1,t('First tutorial: tap to sort','Hướng dẫn đầu tiên: chạm để xếp'),'ftue','ftue-steps','FTUE'],
     [3,P.bo1,'boost','booster-mechanics'],[6,P.bo2,'boost','booster-mechanics'],
     [7,P.el1,'elem','elements-mechanics'],[9,P.bo3,'boost','booster-mechanics'],
-    [12,P.el3,'elem','elements-mechanics'],[17,P.el2,'elem','elements-mechanics'],
+    [12,P.el3,'elem','elements-mechanics'],
     [22,P.el4,'elem','elements-mechanics']
   ];
   B['ftue--tutorial:after']=`<div class="glance">
@@ -1657,15 +1616,10 @@ function view(l){
   const an=t('Animation','Chuyển động'),look=t('Look','Hình ảnh');
   B['element-object-concept']=
     ent(N.el1,params([
-      [look,t('A wooden chest or cabinet with a big padlock. Items inside show dimmed through a veil. The key is small and gold, with a thin dark outline so it reads in a messy pile.','Rương gỗ hoặc tủ có ổ khoá lớn. Đồ bên trong hiện mờ sau lớp phủ. Chìa nhỏ màu vàng, viền tối mảnh để vẫn nhận ra trong đống đồ.')],
-      [an+' 1',t('Tap the key: it lifts and turns (0.2 s), then flies in an arc to the padlock (0.5 s).','Chạm chìa: chìa nhấc lên và xoay (0.2 giây), rồi bay theo đường cong tới ổ khoá (0.5 giây).')],
-      [an+' 2',t('The key turns in the padlock, the padlock pops open and drops with a puff. The lid opens, the veil fades (0.3 s), items inside bounce once.','Chìa xoay trong ổ, ổ khoá bật ra và rơi kèm làn khói. Nắp rương mở, lớp mờ tan (0.3 giây), đồ bên trong nảy nhẹ một lần.')],
-      [an+' 3',t('Tap an item inside a locked chest: the padlock shakes.','Chạm món trong rương đang khoá: ổ khoá rung.')]
-    ]))+
-    ent(N.el2,params([
-      [look,t('A soft blanket over one furniture zone, with a sewn patch: the icon of the type and the number N.','Tấm chăn mềm phủ một vùng đồ đạc, có miếng vá in biểu tượng loại đồ và con số N.')],
-      [an+' 1',t('An item of the type enters its box: a small star flies from the box to the patch, the number bumps down.','Một món loại đó vào giỏ: ngôi sao nhỏ bay từ giỏ tới miếng vá, con số nảy và giảm 1.')],
-      [an+' 2',t('N = 0: the blanket lifts from one corner and flies off the screen (0.45 s) with a puff. Items under it settle with a small bounce.','N = 0: tấm chăn nhấc từ một góc và bay ra khỏi màn hình (0.45 giây) kèm làn khói. Đồ bên dưới nảy nhẹ rồi nằm yên.')]
+      [look,t('A tray slot with a closed wooden lid and a big padlock, the same size as a tray slot. A round badge on its corner shows N.','Ô khay có nắp gỗ đóng và ổ khoá lớn, cùng kích thước với ô khay. Huy hiệu tròn ở góc hiện con số N.')],
+      [an+' 1',t('A box fills: a small star flies from the box to the badge, the number bumps down.','Một giỏ đầy: ngôi sao nhỏ bay từ giỏ tới huy hiệu, con số nảy và giảm 1.')],
+      [an+' 2',t('N = 0: the padlock pops open and drops with a puff, the lid slides off (0.3 s), the slot glows once.','N = 0: ổ khoá bật ra và rơi kèm làn khói, nắp trượt ra (0.3 giây), ô sáng lên một lần.')],
+      [an+' 3',t('Tap a locked slot: the padlock shakes and the tooltip shows.','Chạm ô khóa: ổ khoá rung và hiện tooltip.')]
     ]))+
     ent(N.el3,params([
       [look,t('An open drawer, box or basket. The top item sticks out above the edge. A number badge on the corner.','Ngăn kéo, hộp hoặc rổ đang mở. Món trên cùng nhô lên khỏi mép. Huy hiệu số ở góc.')],
@@ -1711,11 +1665,10 @@ function view(l){
     ['Box Complete','core',t('A box is full','Một giỏ đầy'),2],
     ['Tray Combo','core',t('A tray item jumps into a new box (pitch goes up with the combo)','Món trong khay nhảy vào giỏ mới (cao độ tăng theo combo)'),1],
     ['Tray Warning','core',t('Only 1 tray slot is left','Khay chỉ còn 1 ô'),2],
-    ['Key Unlock','el',t('The key opens its padlock and the chest opens','Chìa mở ổ khoá và rương mở ra'),2],
-    ['Blanket Lift','el',t('A blanket count hits 0 and the blanket lifts','Con số trên tấm phủ về 0 và tấm phủ được nhấc đi'),2],
+    ['Slot Unlock','el',t('A locked slot count hits 0 and the slot opens','Con số trên ô khóa về 0 và ô được mở'),2],
     ['Drawer Pop','el',t('The next item pops up from a drawer','Món kế tiếp trồi lên từ ngăn chứa'),1],
     ['Ribbon Snap','el',t('A tied pair is picked and the ribbon snaps','Cặp đồ bị buộc được nhặt và dây đứt'),1],
-    ['Locked Shake','el',t('The player taps a locked item or a pair with a covered item','Người chơi chạm món bị khoá hoặc cặp có món còn bị che'),1],
+    ['Locked Shake','el',t('The player taps a locked slot or a pair with a covered item','Người chơi chạm ô khóa hoặc cặp có món còn bị che'),1],
     ['Hint','bo',t('The player uses Hint and the area lights up','Người chơi dùng Gợi ý và vùng sáng hiện ra'),1],
     ['Magnet','bo',t('The player uses Magnet, one sound per item that flies in','Người chơi dùng Nam châm, mỗi món bay vào một tiếng'),2],
     ['Extra Basket','bo',t('The player uses Extra Basket and the 4th box drops in','Người chơi dùng Thêm giỏ và giỏ thứ 4 rơi xuống'),2]
@@ -2298,10 +2251,17 @@ function view(l){
   /* Add one day() block per day, newest first, with one ent per area changed */
   const day=(title,body)=>`<div class="sub"><h3><span>${title}</span></h3>${body}</div>`;
   B['change-note']=`<p class="sec-intro">${t('Changes made to this GDD, newest day first.','Các thay đổi của tài liệu này, ngày mới nhất ở trên cùng.')}</p>`+
+    day(t('21 Dec 2026','21/12/2026'),
+      ent(t('Locked slot','Ô khóa'),ul([
+        t(`Removed the Key & Lock and Blanket elements, with their demos, tutorials, looks, SFX and fail-safe.`,`Bỏ yếu tố Chìa và khoá và Tấm phủ, cùng minh họa, hướng dẫn, hình ảnh, âm thanh và cơ chế chống kẹt của chúng.`),
+        t(`New element ${P.el1} (level 7): a tray slot locked with a number N. Each box that fills lowers N by 1. N = 0: the slot opens. 1.4, 2.4, 3.3, 4.`,`Yếu tố mới ${P.el1} (màn 7): ô khay bị khóa với con số N. Mỗi giỏ đầy làm N giảm 1. N = 0: ô được mở. Mục 1.4, 2.4, 3.3, 4.`),
+        t(`Elements now unlock at levels 7, 12, 22: ${P.el1}, ${P.el3}, ${P.el4}.`,`Yếu tố giờ mở ở màn 7, 12, 22: ${P.el1}, ${P.el3}, ${P.el4}.`),
+        t(`Locked slots per level and N: TBD in the level config.`,`Số ô khóa mỗi màn và N: TBD trong level config.`)
+      ])))+
     day(t('18 Dec 2026','18/12/2026'),
       ent(t('Unlocks and numbers','Mở khóa và thông số'),ul([
         t(`Boosters unlock at levels 3, 6, 9: ${P.bo1}, ${P.bo2}, ${P.bo3}.`,`Công cụ mở ở màn 3, 6, 9: ${P.bo1}, ${P.bo2}, ${P.bo3}.`),
-        t(`Elements unlock at levels 7, 12, 17, 22: ${P.el1}, ${P.el3}, ${P.el2}, ${P.el4}.`,`Yếu tố mở ở màn 7, 12, 17, 22: ${P.el1}, ${P.el3}, ${P.el2}, ${P.el4}.`),
+        t(`Elements unlock at levels 7, 12, 17, 22: Key & Lock, ${P.el3}, Blanket, ${P.el4}.`,`Yếu tố mở ở màn 7, 12, 17, 22: Chìa và khoá, ${P.el3}, Tấm phủ, ${P.el4}.`),
         t(`Element counts: up to 3 locks, at least 1 item outside the blanket, 2 to 4 items per drawer, tied pairs set in the level config.`,`Số lượng yếu tố: tối đa 3 ổ khoá, ít nhất 1 món ngoài tấm phủ, 2 đến 4 món mỗi ngăn, số cặp đồ dính đặt trong level config.`),
         t(`${P.bo1}: radius 5, lasts 30 seconds.`,`${P.bo1}: bán kính 5, giữ 30 giây.`),
         t(`Revive gives 1 ${P.bo2} + 1 ${P.bo3}.`,`Hồi sinh tặng 1 ${P.bo2} + 1 ${P.bo3}.`)
