@@ -1546,12 +1546,12 @@ function view(l){
       [t('Terms &amp; Conditions / Privacy Policy','Điều khoản / Chính sách quyền riêng tư'),
        t('The player taps to agree to the Terms &amp; Conditions / Privacy Policy.','Người chơi chạm đồng ý với Điều khoản / Chính sách quyền riêng tư.'),dash,dash,dash],
       [t('Read the boxes','Đọc nhãn giỏ'),t('The player taps anywhere (or waits 2.6 s).','Người chơi chạm bất kỳ đâu (hoặc chờ 2.6 giây).'),
-       t('The 3 boxes','3 giỏ'),popup('Check the box labels','Xem nhãn trên giỏ'),dash],
+       t('The 3 boxes','3 giỏ'),popup('Each box needs<br>one type of item.','Mỗi giỏ cần<br>một loại đồ.'),dash],
       [t('First tap','Chạm lần đầu'),t('The player taps the pointed item. Only that item can be tapped. It is a free item that matches a box, close to the middle of the room.','Người chơi chạm món được chỉ. Chỉ món đó chạm được. Đây là món lộ ra, khớp một giỏ, gần giữa phòng nhất.'),
-       t('The item, with a hand pointing at it','Món đồ, có bàn tay chỉ vào'),popup('Tap items that match a box','Chạm món đúng loại với giỏ'),dash],
-      [t('Free play','Tự chơi'),t('The first box fills.','Giỏ đầu tiên đầy.'),dash,popup("Great! You've got it from here",'Giỏi lắm! Giờ tự dọn nhé'),dash],
+       t('The item, with a hand pointing at it','Món đồ, có bàn tay chỉ vào'),popup('Tap an item<br>to put it in its box!','Chạm món đồ<br>để xếp vào giỏ!'),dash],
+      [t('Free play','Tự chơi'),t('The first box fills.','Giỏ đầu tiên đầy.'),dash,popup('Fill every box<br>to clear the room!','Làm đầy mọi giỏ<br>để dọn sạch phòng!'),dash],
       [t('First tray item','Món đầu tiên xuống khay'),t('Shows once, the first time an item goes to the tray.','Hiện một lần, khi lần đầu có món xuống khay.'),
-       t('The tray','Khay chờ'),popup('No box yet? It waits here','Chưa có giỏ? Món chờ ở đây'),dash],
+       t('The tray','Khay chờ'),popup('No matching box?<br>It waits here.','Chưa có giỏ cùng loại?<br>Món đồ chờ ở đây.'),dash],
       [t('Level complete','Hoàn thành màn'),t('Every item is collected and the tray is empty.','Mọi món đã được nhặt và khay trống.'),dash,dash,t('Yes','Có')]
     ],'wide steps-tbl');
 
@@ -1559,18 +1559,18 @@ function view(l){
   B['element-tutorial']=table(t('Element tutorial','Hướng dẫn yếu tố đặc biệt'),
     [t('Element','Yếu tố'),t('Popup text','Nội dung popup'),t('Unlocks at level','Mở ở màn')],
     [
-      [N.el3,popup('Only the top item<br>comes out first','Món trên cùng<br>ra trước'),lvl(12)],
-      [N.el1,popup('Fill boxes<br>to open this slot','Làm đầy giỏ<br>để mở ô này'),lvl(17)],
-      [N.el4,popup('Tied items<br>leave together','Đồ bị buộc<br>đi cùng nhau'),lvl(22)]
+      [N.el3,popup('Take the top item<br>to reveal the next one.','Lấy món trên cùng<br>để lộ món tiếp theo.'),lvl(12)],
+      [N.el1,popup('Fill boxes<br>to unlock the slot.','Làm đầy giỏ<br>để mở khóa ô.'),lvl(17)],
+      [N.el4,popup('Uncover both items<br>to pick them together.','Dọn đồ đè lên cả hai món<br>để nhặt cùng lúc.'),lvl(22)]
     ]);
 
   /* PER GAME: one row per booster */
   B['booster-tutorial']=table(t('Booster tutorial','Hướng dẫn công cụ hỗ trợ'),
     [t('Booster','Công cụ'),t('Popup text','Nội dung popup'),t('Unlocks at level','Mở ở màn'),t('Free boosters','Số lượt tặng')],
     [
-      [N.bo1,popup('Not sure where to look? Tap Hint!','Không biết tìm ở đâu? Chạm Gợi ý!'),lvl(3),lvl(3)],
+      [N.bo1,popup('Show where to find an item!','Chỉ vùng có món cần tìm!'),lvl(3),lvl(3)],
       [N.bo2,popup('Pull 3 items into a box!','Hút 3 món vào giỏ!'),lvl(6),lvl(3)],
-      [N.bo3,popup('Open one more box!','Mở thêm một giỏ!'),lvl(9),lvl(3)]
+      [N.bo3,popup('Open 1 more box!','Mở thêm 1 giỏ!'),lvl(9),lvl(3)]
     ]);
 
   /* PER GAME: every element and booster with its unlock level, sorted by level */
@@ -2251,6 +2251,11 @@ function view(l){
   /* Add one day() block per day, newest first, with one ent per area changed */
   const day=(title,body)=>`<div class="sub"><h3><span>${title}</span></h3>${body}</div>`;
   B['change-note']=`<p class="sec-intro">${t('Changes made to this GDD, newest day first.','Các thay đổi của tài liệu này, ngày mới nhất ở trên cùng.')}</p>`+
+    day(t('22 Dec 2026','22/12/2026'),
+      ent(t('Tutorial text','Chữ hướng dẫn'),ul([
+        t(`Rewrote the popup text in 2.3, 2.4 and 2.5 in the style of the earlier GDDs: short lines that say what to do, then the result. The Magnet text stays the same.`,`Viết lại chữ popup ở mục 2.3, 2.4 và 2.5 theo văn phong các GDD trước: câu ngắn, nói việc cần làm rồi tới kết quả. Chữ của Nam châm giữ nguyên.`),
+        t(`Steps, conditions and unlock levels do not change.`,`Các bước, điều kiện và màn mở khóa không đổi.`)
+      ])))+
     day(t('21 Dec 2026','21/12/2026'),
       ent(t('Locked slot','Ô khóa'),ul([
         t(`Removed the Key & Lock and Blanket elements, with their demos, tutorials, looks, SFX and fail-safe.`,`Bỏ yếu tố Chìa và khoá và Tấm phủ, cùng minh họa, hướng dẫn, hình ảnh, âm thanh và cơ chế chống kẹt của chúng.`),
